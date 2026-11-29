@@ -45,7 +45,10 @@
     if (ctx.state === 'running') unlocked = true;
   }
   ['touchend','click','keydown','pointerup'].forEach(e => addEventListener(e, unlock, { passive:true, capture:true }));
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { silentEl && silentEl.pause(); } });
+  // sair do site / apagar a tela: silencia tudo; ao voltar, retoma
+  function sleep(){ silentEl && silentEl.pause(); try { if (ctx && ctx.state === 'running') ctx.suspend(); } catch(e){} try { window.speechSynthesis && speechSynthesis.cancel(); } catch(e){} }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) sleep(); else if (ctx && unlocked) { try { ctx.resume(); } catch(e){} } });
+  addEventListener('pagehide', sleep); addEventListener('blur', () => { if (document.hidden) sleep(); });
 
   const now = () => ctx.currentTime;
   function noiseSrc(){ const s = ctx.createBufferSource(); s.buffer = noise; s.loop = true; s.loopStart = R(0,1); s.start(0, R(0,2)); return s; }
@@ -101,6 +104,7 @@
 
   /* ----- efeitos ----- */
   function sfx(name){
+    const H = window.Haptic; if (H) ({ thunder:H.thunder, splash:H.heavy, boom:H.boom, correct:H.success, wrong:H.error, xp:H.xp, choice:H.choice, end:H.success, creak:H.tap, yawn:H.heavy, grow:H.tap, good:H.tap }[name] || (()=>{}))();
     if (!ctx || !st.on) return; const t = now();
     switch(name){
       case 'click': tone('triangle', 880, t, .003, .12, .06); break;

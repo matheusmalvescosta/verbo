@@ -204,10 +204,11 @@
     vp.addEventListener('click', e => { if (e.target.closest('.vp-bar, .vp-big')) return; playing ? pause() : play(); });
     function onKey(e){ if (e.code === 'Space' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName) && document.body.contains(vp)) { e.preventDefault(); playing ? pause() : play(); } }
     addEventListener('keydown', onKey);
+    const onVis = () => { if (document.hidden && playing) pause(); }; document.addEventListener('visibilitychange', onVis);
 
     drawTicks(); enter(0, true); last = performance.now(); raf = requestAnimationFrame(loop);
     return { seek, play, pause, chapters, fmt,
-      destroy(){ cancelAnimationFrame(raf); pause(); ro.disconnect(); removeEventListener('keydown', onKey); clearTimeout(bTimer); stage.destroy(); } };
+      destroy(){ cancelAnimationFrame(raf); pause(); ro.disconnect(); removeEventListener('keydown', onKey); document.removeEventListener('visibilitychange', onVis); clearTimeout(bTimer); stage.destroy(); } };
   }
   window.VideoPlayer = { mount };
 })();

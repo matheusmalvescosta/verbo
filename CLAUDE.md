@@ -19,7 +19,8 @@ Cada livro tem:
 ```
 node server.js        → http://localhost:5173   (no iPhone, mesma rede: http://IP-DO-PC:5173)
 ```
-`.claude/launch.json` tem a config "verbo" pro painel de visualização.
+`.claude/launch.json` tem a config "verbo" pro painel de visualização. ATENÇÃO: nesta sessão o painel continuava servindo a pasta temporária antiga; o jeito seguro é rodar `node server.js` num terminal na pasta do projeto e abrir o painel por URL (http://localhost:5173).
+Vibração: `js/haptics.js` (Android = Vibration API; iPhone iOS 18+ = "tique" via `<input type=checkbox switch>`, só dentro de um toque). Os efeitos sonoros principais já disparam vibração (audio.js → sfx).
 Publicação: GitHub Pages (ver seção Publicação).
 
 ## Estrutura

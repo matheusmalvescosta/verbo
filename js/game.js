@@ -2,7 +2,7 @@
 (function(){
   const G = window.gsap;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const vib = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch(e){} };
+  const vib = ms => window.Haptic && Haptic.vib(ms);
   const NOMES = { jonas:'Jonas', hirao:'Hirão (você)', capitao:'Capitão', rei:'Rei de Nínive', deus:'O Senhor', povo:'Povo de Nínive' };
   const CHAR = { jonas:'jonas', hirao:'hirao', capitao:'capitao', rei:'rei', povo:'povo' };
   const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
@@ -136,23 +136,28 @@
     },
 
     dragsea(L, st, api){
-      // arrastar o próprio Jonas que está no convés até o mar
+      // copia o Jonas do convés pra uma camada própria por cima de tudo (arrasto simples e robusto no iPhone)
       const el = api.stage.cur && api.stage.cur.cam.querySelector('[data-char="jonas"]');
-      const seaTop = api.w2s(0, 335)[1];
-      L.style.pointerEvents = 'none';
-      L.innerHTML = `<div class="g2sea" style="top:${seaTop}px;height:auto;bottom:0"><span>MAR ↓</span></div>`;
-      if (!el) { setTimeout(()=>api.done(), 500); return; }
-      const inner = el.querySelector('.minner'); G.killTweensOf(inner); G.set(inner, { scaleX:1, scaleY:1 });
-      el.classList.add('g2hot', 'g2grab');
-      let ox, oy, drag = false; const s = () => (api.stage.fitInfo ? api.stage.fitInfo.s : 1) * 1.02;
-      const dn = e => { e.stopPropagation(); drag = true; el.setPointerCapture(e.pointerId); ox = e.clientX; oy = e.clientY; el.classList.remove('g2hot'); Sound.sfx('tap'); };
-      const mv = e => { if (!drag) return; G.set(inner, { x:(e.clientX-ox)/s(), y:(e.clientY-oy)/s(), rotation:(e.clientX-ox)*.04 }); };
-      const up = e => { if (!drag) return; drag = false;
-        const r = el.getBoundingClientRect(), hr = api.host.getBoundingClientRect();
-        if (r.top + r.height*.75 - hr.top > seaTop) { vib(150); G.to(inner, { y:'+=180', rotation:25, opacity:0, duration:.6, ease:'power2.in' }); setTimeout(()=>Sound.sfx('splash'), 600); setTimeout(()=>api.done(), 1050); }
-        else { api.toast('Leve Jonas até o mar, embaixo do navio'); el.classList.add('g2hot'); G.to(inner, { x:0, y:0, rotation:0, duration:.5, ease:'back.out(2)' }); } };
-      el.addEventListener('pointerdown', dn); el.addEventListener('pointermove', mv); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
-      return () => { el.removeEventListener('pointerdown', dn); el.removeEventListener('pointermove', mv); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); el.classList.remove('g2hot','g2grab'); };
+      const hr = api.host.getBoundingClientRect();
+      const deckY = api.w2s(0, 282)[1], seaTop = api.w2s(0, 305)[1];
+      L.innerHTML = `<div class="g2sea" style="top:${seaTop}px;height:auto;bottom:0"><span>MAR</span></div>`;
+      let rect;
+      if (el) { rect = el.getBoundingClientRect(); G.set(el, { opacity:0 }); }
+      else { const [x, y] = api.w2s(448, 280), s = api.scale(); rect = { left: hr.left + x - 50*s, top: hr.top + y - 100*s, width: 100*s, height: 100*s }; }
+      const pad = 22, w = Math.max(rect.width, 60), h = Math.max(rect.height, 80);
+      const d = document.createElement('div'); d.className = 'g2drag';
+      Object.assign(d.style, { left:(rect.left - hr.left - (w-rect.width)/2 - pad)+'px', top:(rect.top - hr.top - (h-rect.height) - pad)+'px', width:(w+pad*2)+'px', height:(h+pad*2)+'px', padding:pad+'px' });
+      d.innerHTML = `<svg viewBox="-60 -150 120 160" width="100%" height="100%">${SCN.P(Object.assign({x:0,y:0,s:1,mood:'scared',arms:'up'}, SCN.JONAS))}</svg><span class="g2dragtip">segure e arraste ↓</span>`;
+      L.appendChild(d);
+      let ox, oy, drag = false, dx = 0, dy = 0;
+      const dn = e => { e.preventDefault(); e.stopPropagation(); drag = true; try { d.setPointerCapture(e.pointerId); } catch(err){} ox = e.clientX; oy = e.clientY; d.classList.add('on'); Haptic.tap(); };
+      const mv = e => { if (!drag) return; e.preventDefault(); dx = e.clientX - ox; dy = e.clientY - oy; G.set(d, { x:dx, y:dy, rotation:dx*.05 }); };
+      const up = () => { if (!drag) return; drag = false; d.classList.remove('on');
+        const r = d.getBoundingClientRect(), bottom = r.top + r.height - pad - hr.top;
+        if (bottom > seaTop + 6 || dy > (seaTop - deckY) + 30) { Haptic.heavy(); G.to(d, { y:'+=220', rotation:30, opacity:0, duration:.6, ease:'power2.in' }); setTimeout(()=>{ Sound.sfx('splash'); Haptic.boom(); }, 550); setTimeout(()=>api.done(), 1050); }
+        else { api.toast('Arraste mais pra baixo, até o mar'); Haptic.error(); G.to(d, { x:0, y:0, rotation:0, duration:.5, ease:'back.out(2)' }); } };
+      d.addEventListener('pointerdown', dn); d.addEventListener('pointermove', mv); d.addEventListener('pointerup', up); d.addEventListener('pointercancel', up);
+      return () => { if (el) G.set(el, { opacity:1 }); };
     },
 
     lantern(L, st, api){
