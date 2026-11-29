@@ -74,6 +74,9 @@ assets/dore/          gravuras de Doré (NÃO usadas mais; navio.jpg está corro
 
 ## Publicação
 - Repositório GitHub do Matheus (conta dele, logada no Chrome). GitHub Pages servindo a raiz.
-- Este PC ainda NÃO tem git nem GitHub CLI instalados (30/11/2026). Caminho recomendado: instalar Git for Windows (com OK do Matheus), `git init`, commit e push; alternativa: upload pelo site do GitHub no Chrome (o upload simples perde as pastas — cuidado).
+- **No ar:** https://matheusmalvescosta.github.io/verbo/ (repo público `matheusmalvescosta/verbo`, branch `main`, raiz, HTTPS obrigatório).
+- Git for Windows instalado em `C:\Program Files\Git\cmd\git.exe` (pode não estar no PATH de terminais antigos). Login do GitHub salvo no Git Credential Manager.
+- **Atualizar o site:** `git add -A` → `git commit -m "..."` → `git push` (o Pages republica em ~1 min). Se o push pedir login, rodar no terminal do app (o shell não-interativo não abre a janela de login).
+- Progresso/configurações ficam por endereço: o site https e o link local http têm progressos separados.
 - Publicar só: index.html, server.js (opcional), css/, js/ (incluindo js/lib), CLAUDE.md, README.md. NÃO publicar assets/dore.
 - Créditos obrigatórios (já no app): STEPBible.org (CC BY) pelo hebraico; Almeida 1911 domínio público.
