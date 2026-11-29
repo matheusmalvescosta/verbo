@@ -1,0 +1,79 @@
+# VERBO — app gamificado da Bíblia
+
+Leia este arquivo inteiro antes de mexer no projeto. Ele substitui o histórico da conversa original.
+
+## O que é
+App web (HTML/CSS/JS puro, sem build) pra **entender a Bíblia**, feito pro Matheus (dono do projeto, fala português do Brasil, não é programador; explique tudo em português simples).
+Piloto completo: **livro de Jonas**. Meta: os 66 livros.
+
+Cada livro tem:
+- **Introdução**: data, autor, local, contexto, personagens, versículos pra decorar, propósito, estrutura, "Jesus no livro", comentaristas.
+- **Leitor** com 3 abas: **2026** (paráfrase fiel em português comum de um paulista de 2026, sem gírias exageradas, mantendo a voz de cada autor), **Almeida** (reimpressão de 1911, domínio público, ortografia antiga mantida) e **Hebraico/Grego** palavra por palavra (lê-se da direita pra esquerda, blocos numerados).
+- **Notas** "o que isso queria dizer na época" e **comentários**: Spurgeon (domínio público, adaptado), C. S. Lewis, Tolkien, Tim Keller, John Stott, Gordon Fee, Augustus Nicodemus. Os não-domínio-público aparecem SÓ como resumo de ideias com a obra de origem, nunca como citação literal inventada.
+- **Jogo** por capítulo (história por passos + minijogos).
+- **Vídeo-resumo** contínuo em motion graphics, narrado.
+- Gamificação: XP, níveis (250 XP/nível), sequência de dias, missões diárias, conquistas, grifos, memorização.
+- **Personalização total**: 6 temas + cores, fontes, tamanhos, número de versículo/capítulo, separação, grifo (altura, intensidade, 4 cores).
+
+## Como rodar
+```
+node server.js        → http://localhost:5173   (no iPhone, mesma rede: http://IP-DO-PC:5173)
+```
+`.claude/launch.json` tem a config "verbo" pro painel de visualização.
+Publicação: GitHub Pages (ver seção Publicação).
+
+## Estrutura
+```
+index.html            casca: topo, menu de baixo, painel (sheet), ordem dos scripts
+server.js             servidor estático local (porta 5173)
+css/app.css           todo o visual (tokens em :root, temas aplicados por JS)
+js/icons.js           ícones SVG próprios — ICON('nome'). NUNCA usar emoji/símbolos Unicode na UI (iPhone vira emoji)
+js/lib/gsap.min.js    GSAP 3.12.5 (animação). Não renomear a pasta pra "vendor" (o app não copia "vendor")
+js/scenes.js          desenhos cartoon (personagem P(), navio, peixe, ondas...) + window.SCN com helpers
+js/motion.js          motor de cenas em camadas (Motion.Stage): cada peça móvel é um <div> com SVG próprio animado por GSAP (transform/GPU). Cenas em SC{}; área segura 760x440 sempre visível
+js/audio.js           som 100% sintetizado (Web Audio): ambientes por cena, efeitos, balbucio por personagem, trilha procedural (6 climas) com "ducking". Desbloqueio iOS (touchend + áudio silencioso)
+js/game.js            motor do jogo (Game.mount) + 18 minijogos (MINI{})
+js/video.js           player do vídeo (VideoPlayer.mount): frases sincronizadas com a fala, 7 transições, câmera, contadores, mapa
+js/app.js             app: estado (localStorage verbo.state), configurações (verbo.settings), rotas (#/...), telas
+js/data/jonas.js          conteúdo: intro, texto 2026, notas, comentários, autores
+js/data/jonas-fontes.js   Almeida 1911 + hebraico (WLC via STEPBible TAHOT, CC BY) com glosas PT
+js/data/jonas-jogo.js     roteiro do jogo (passos)
+js/data/jonas-video.js    roteiro do vídeo (beats)
+assets/dore/          gravuras de Doré (NÃO usadas mais; navio.jpg está corrompido). Não publicar.
+```
+
+## Formatos de conteúdo
+- **Jogo** (`JOGOS.<livro>.caps[n].passos`): `{cena, n:'narração', ref}` | `{s:'jonas', t:'fala'}` (balão; vozes: narrador, jonas, hirao, capitao, rei, povo, deus) | `{mini:'tipo', i:'instrução', ref, xp, after?, then?:'cena-depois'}` | `{q:{q,ops,certa,xp}}` | `{dark:true}` (começa escuro) | `{end:{licao, reflexao?}}`.
+- **Vídeo** (`VIDEOS.<livro>.beats`): `{cap?, mus?, cena, cam:in|out|pl|pr, tr?:flash|wipe|push|iris|zoom|stripes|shutter, f:'fala', k:'texto *destaque*', big?, pos?:'bottom', ov?:mapa-oposto|mapa-rota|conta:N|sorte|planta, sfx?, shake?}`. `palavra@ancora` faz a palavra aparecer quando o narrador diz a âncora (ex.: `*40*@quarenta`).
+- **Cenas** disponíveis (motion.js): porto, mapa, mapa2, tempestade(2,3), porao, sorte, lancar, calmaria, peixe, peixe2, barriga, oracao, praia, cidade, jejum, trono, rei, amanhecer, colina0, colina, sol, titulo, pergunta. Objetos interativos usam `tag` (door, crate) ou `char` (data-char).
+
+## Regras aprendidas (o Matheus pediu explicitamente — não repetir os erros)
+1. **Nada tremido**: nunca animar `transform` em elementos pequenos com loop curto, nem textura animada, nem animar dentro de SVG grande. Use GSAP em camadas (div por peça). Indicações tipo "toque pra continuar" e setas ficam **paradas** (sem pulsar/piscar).
+2. **Nada escondido nem cortado**: respeitar a área segura; HUD/controles fora da imagem (barra própria); balões não cobrem narração; instruções não cobrem o personagem da ação.
+3. **Imagem = história**: a cena mostra exatamente o momento do texto (ex.: em 2:10 Jonas está DENTRO do peixe; rei não aparece duplicado; cap. 2 começa escuro). Objetos interativos já existem na cena antes de virarem clicáveis (porta, caixas, Jonas no convés).
+4. **Minijogos variados**, sempre com alternativa PC/celular, e sempre representando o texto bíblico; o resultado nunca muda a história. Resposta errada: mostra que errou, NÃO revela a certa, dá outra chance.
+5. **Vídeo**: palavras aparecem quando o narrador as fala; CC começa desligado; transições variadas; estilo cartoon do jogo (o Matheus NÃO gostou do estilo Doré).
+6. **Identidade**: estilo "Concreto" (streetwear/skate, clean, minimalista). Ícones só SVG próprio (js/icons.js).
+7. **iPhone**: link `http` bloqueia sensor de movimento e microfone (precisa `https` + permissão). Áudio só libera no fim do toque. Testar sempre em largura de celular (375px).
+8. Ao testar no navegador, usar uma **aba separada** — não recarregar a aba que o Matheus está usando.
+9. Fidelidade: texto 2026 fiel ao original; comentários de autores com direitos autorais só como resumo de ideias + obra de origem.
+
+## Status (30/11/2026)
+- Jonas completo: leitor, intro, notas, comentários, jogo (4 caps, 18 minijogos), vídeo (~2 min), memorização, perfil, personalização.
+- Testado em desktop e emulação de celular; som e iPhone real parcialmente testados pelo Matheus.
+- Pendências conhecidas: sensores/microfone só funcionam com `https`; clicar numa palavra do hebraico ainda não abre nada.
+
+## Próximos passos (aprovados pelo Matheus)
+1. **Publicar no GitHub Pages** (https) — destrava sensores/microfone no iPhone e "Adicionar à Tela de Início".
+2. **Fechar Jonas**: jogar tudo no iPhone; revisar texto 2026 e comentários (conferir resumos de Nicodemus — não há obra específica dele sobre Jonas); revisar glosas do hebraico (traduzidas do inglês).
+3. **Hebraico conectado** (fazer junto): tocar na palavra abre resumo (lema, Strong, gramática em PT, significado) + onde mais aparece na Bíblia + pronúncia. Fonte: STEPBible TAHOT/TAGNT (CC BY) — colunas de Strong, morfologia e léxico.
+4. **"Fábrica" de livros**: separar motor × conteúdo; baixar Almeida 1911 completa (api.getbible.net/v2/almeida) e TAHOT/TAGNT completos.
+5. **Próximo livro: Amós** (voz direta do pastor de Tecoa; 9 caps). Depois Rute.
+6. **Plano de leitura + lembretes**, **diário** (reflexões + grifos com exportação), **sincronizar entre aparelhos** (conta), **app na App Store** no futuro.
+7. **Narração melhor e gratuita**: pré-gerar áudios com TTS open source (Kokoro ou Piper, vozes pt-BR) em vez de ElevenLabs. Evitar ferramentas de "engenharia reversa" do ElevenLabs (violam termos, quebram, risco de conta).
+
+## Publicação
+- Repositório GitHub do Matheus (conta dele, logada no Chrome). GitHub Pages servindo a raiz.
+- Este PC ainda NÃO tem git nem GitHub CLI instalados (30/11/2026). Caminho recomendado: instalar Git for Windows (com OK do Matheus), `git init`, commit e push; alternativa: upload pelo site do GitHub no Chrome (o upload simples perde as pastas — cuidado).
+- Publicar só: index.html, server.js (opcional), css/, js/ (incluindo js/lib), CLAUDE.md, README.md. NÃO publicar assets/dore.
+- Créditos obrigatórios (já no app): STEPBible.org (CC BY) pelo hebraico; Almeida 1911 domínio público.
