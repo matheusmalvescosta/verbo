@@ -319,7 +319,7 @@ function vBook(){
     <h2 class="sec">Comentaristas</h2>
     <p class="muted" style="margin:-4px 0 14px">Toque num comentarista pra ver tudo o que ele comentou em Jonas.</p>
     <div class="chars">${Object.entries(B.autores).map(([k,a])=>`<button class="char clickable" data-author="${k}"><div class="av">${initials(a.nome)}</div><h4>${a.nome}</h4><p>${a.linha}</p><span class="tag" style="margin-top:10px">${count(k)} comentário${count(k)>1?'s':''} →</span></button>`).join('')}</div>
-    <p class="disclaimer">Fontes: Almeida, reimpressão de 1911 (domínio público). Hebraico: Westminster Leningrad Codex via STEPBible.org (CC BY), com glosas traduzidas pro português. Texto 2026: paráfrase fiel feita pra este app.</p>
+    <p class="disclaimer">Fontes: Almeida, reimpressão de 1911 (domínio público). Hebraico: Westminster Leningrad Codex via STEPBible.org (CC BY), com glosas em português conferidas direto com o hebraico. Texto 2026: paráfrase fiel feita pra este app.</p>
   </div>`;
   $$('[data-author]').forEach(b=>b.onclick=()=>openAuthor(b.dataset.author));
 }
