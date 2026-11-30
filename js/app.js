@@ -52,6 +52,7 @@ const BADGES = [
   { id:'cinema', ic:ICON('film'), t:'Sessão de cinema', d:'Assista ao resumo inteiro', ok:()=>S.video },
   { id:'memoria', ic:ICON('star'), t:'Memória afiada', d:'Decore os 3 versículos', ok:()=>B.intro.decorar.every(v=>S.memo[v.ref]) },
   { id:'exegeta', ic:'א', t:'Exegeta', d:'Abra o hebraico 5 vezes', ok:()=>S.origOpens>=5 },
+  { id:'garimpeiro', ic:'ש', t:'Garimpeiro', d:'Explore 20 palavras do hebraico', ok:()=>Object.keys(S.lex||{}).length>=20 },
   { id:'grifo', ic:ICON('pen'), t:'Marca-texto', d:'Grife 5 trechos', ok:()=>Object.values(S.marks).reduce((a,m)=>a+m.length,0)>=5 },
   { id:'sequencia', ic:ICON('flame'), t:'Constância', d:'3 dias seguidos', ok:()=>S.streak>=3 },
   { id:'nivel3', ic:'III', t:'Nível 3', d:'Chegue a 500 XP', ok:()=>S.xp>=500 }
@@ -165,7 +166,44 @@ const initials = n => n.split(/[ .]+/).filter(w=>w.length>1).slice(0,2).map(w=>w
 const refFmt = r => `Jonas ${r.replace('.',':')}`;
 function verse2026(r){ const [c,v] = r.split('.').map(Number); return window.BOOKS.jonas.texto[c][v-1]; }
 const hasCom = r => (B.comentarios[r]||[]).length + (B.notas[r]?1:0);
-function hebWords(ref){ const ws = SRC.hebraico[ref]||[]; return ws.map(([h,t,g],i)=>`<span class="w"><span class="wi">${i+1}</span><span class="h">${esc(h)}</span><span class="tr">${esc(t)}</span><span class="g">${esc(g)}</span></span>`).join(''); }
+function hebWords(ref){ const ws = SRC.hebraico[ref]||[]; return ws.map(([h,t,g],i)=>`<span class="w" role="button" tabindex="0" data-hw="${ref}|${i}" aria-label="Explicar a palavra ${esc(t)}"><span class="wi">${i+1}</span><span class="h">${esc(h)}</span><span class="tr">${esc(t)}</span><span class="g">${esc(g)}</span></span>`).join(''); }
+
+/* ---------------- HEBRAICO CONECTADO: ficha da palavra ---------------- */
+const LEX = window.LEXICO && window.LEXICO.jonas;
+function openWord(ref, i){
+  const w = (SRC.hebraico[ref]||[])[i]; if (!w) return;
+  const [heb, tr, glosa] = w;
+  const info = LEX && (LEX.palavras[ref]||[])[i];
+  const s = info && Hebraico.strong(info[0]);
+  const L = s && LEX.lemas[s];
+  const partes = info ? Hebraico.morph(info[1], info[0]) : [];
+  const nova = L && !(S.lex = S.lex || {})[s];
+  const aqui = L ? L.aqui.filter(r => r !== ref) : [];
+  openSheet(`
+    <div class="wsheet">
+      <div class="wtop">
+        <div class="wheb" lang="he" dir="rtl">${esc(heb.replace(/[\/\\]/g,''))}</div>
+        <div class="wtr">${esc(tr)} ${Hebraico.podeFalar() ? `<button class="btn ghost sm" id="wSay">${ICON('sound')} Ouvir</button>` : ''}</div>
+        <div class="wgl">"${esc(glosa)}" <span class="muted">· ${refFmt(ref)}, palavra ${i+1}</span></div>
+      </div>
+      ${L ? `<div class="set-sec">Palavra-base</div>
+      <div class="wlema"><span class="h" lang="he" dir="rtl">${esc(L.h)}</span><span class="t">${esc(L.t)}</span><b>${esc(L.g)}</b></div>
+      <p class="wdef">${esc(L.d)}</p>` : ''}
+      ${partes.length ? `<div class="set-sec">Gramática</div>
+      <ol class="wgram">${partes.map(p=>`<li><b>${esc(p.t)}</b>${p.d?`<span>${esc(p.d)}</span>`:''}</li>`).join('')}</ol>
+      ${partes.length>1?`<p class="muted wnote">Em hebraico, preposições, "e", artigo e pronomes vêm grudados na palavra. A lista segue a ordem em que aparecem.</p>`:''}` : ''}
+      ${L ? `<div class="set-sec">Na Bíblia</div>
+      <p class="wocc"><b>${L.n.toLocaleString('pt-BR')}</b> ${L.n===1?'vez':'vezes'} no Antigo Testamento${L.lv>1?`, em <b>${L.lv}</b> livros`:''}.${L.n===1?' Só aparece aqui.':''}</p>
+      ${L.ex.length ? `<p class="wex"><span class="muted">Por exemplo:</span> ${L.ex.map(esc).join(' · ')}</p>` : ''}
+      ${aqui.length ? `<p class="wex"><span class="muted">Em Jonas também:</span> ${aqui.map(r=>`<a href="javascript:void 0" data-open="${r}">${r.replace('.',':')}</a>`).join(' · ')}</p>` : ''}
+      <p class="disclaimer">Número de Strong ${esc(s)}. Análise e contagem: STEPBible.org (CC BY). Explicação em português feita pro VERBO.</p>` : ''}
+    </div>`);
+  const say = $('#wSay'); if (say) say.onclick = () => Hebraico.falar(heb);
+  $$('#sheetBody [data-open]').forEach(el=>el.onclick=()=>openVerse(el.dataset.open));
+  if (nova) { S.lex[s] = today(); save(); addXP(3, $('.wheb')); }
+}
+document.addEventListener('click', e => { const w = e.target.closest('[data-hw]'); if (!w) return; const [r, i] = w.dataset.hw.split('|'); openWord(r, +i); });
+document.addEventListener('keydown', e => { if (e.key !== 'Enter') return; const w = e.target.closest && e.target.closest('[data-hw]'); if (w) { const [r, i] = w.dataset.hw.split('|'); openWord(r, +i); } });
 
 /* marks (grifos) */
 function markedHTML(text, key){
@@ -332,7 +370,7 @@ function vReader(ch){
   const verses = B.texto[ch];
   let body = '';
   if (readerTab === 'original') {
-    body = `<div class="rtl-banner"><div class="rtl-arrow"><span>começa aqui</span><b>←←←</b></div><p>O hebraico se lê da <b>direita pra esquerda</b>: a primeira palavra fica na ponta direita. Os números em cada bloco mostram a ordem. Embaixo da palavra vem a pronúncia (letra maiúscula = sílaba forte) e o significado literal.</p></div>` +
+    body = `<div class="rtl-banner"><div class="rtl-arrow"><span>começa aqui</span><b>←←←</b></div><p>O hebraico se lê da <b>direita pra esquerda</b>: a primeira palavra fica na ponta direita. Os números em cada bloco mostram a ordem. Embaixo da palavra vem a pronúncia (letra maiúscula = sílaba forte) e o significado literal. <b>Toque numa palavra</b> pra ver a explicação completa.</p></div>` +
       verses.map((_,i)=>{ const r=`${ch}.${i+1}`; return `<div class="heb-verse"><div class="ref"><span>${refFmt(r)}</span><a href="javascript:void 0" data-open="${r}">comparar ↗</a></div><div class="heb-line">${(SRC.hebraico[r]||[]).map(w=>esc(w[0])).join(' ')}</div><div class="words">${hebWords(r)}</div></div>`; }).join('');
   } else {
     const alm = readerTab==='almeida';

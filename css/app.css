@@ -773,3 +773,27 @@ mark.hl{color:inherit;padding:0 1px;border-radius:2px;cursor:pointer;-webkit-box
   .topstats .pill#xpPill{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+
+/* ---------- Hebraico conectado: ficha da palavra ---------- */
+.words .w[data-hw]{cursor:pointer;transition:border-color .2s,background .2s}
+.words .w[data-hw]:hover,.words .w[data-hw]:focus-visible{border-color:var(--ink);outline:none}
+.words .w[data-hw]:active{background:var(--accent)}
+.wsheet .wtop{text-align:center;padding:4px 0 6px}
+.wsheet .wheb{font-family:'Noto Serif Hebrew',serif;font-size:56px;line-height:1.3}
+.wsheet .wtr{font-family:var(--font-meta);font-size:16px;margin:4px 0 6px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.wsheet .wtr .btn svg{width:16px;height:16px;vertical-align:-3px}
+.wsheet .wgl{font-weight:700;font-size:17px}
+.wsheet .wlema{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;background:var(--surface);border:2px solid var(--ink);border-radius:var(--radius);padding:12px 14px}
+.wsheet .wlema .h{font-family:'Noto Serif Hebrew',serif;font-size:30px}
+.wsheet .wlema .t{font-family:var(--font-meta);font-size:14px;color:var(--muted)}
+.wsheet .wlema b{font-size:17px}
+.wsheet .wdef{line-height:1.55;margin:12px 0 0}
+.wsheet .wgram{margin:0;padding:0;list-style:none;counter-reset:g}
+.wsheet .wgram li{counter-increment:g;position:relative;padding:8px 0 8px 34px;border-bottom:1px solid var(--line);line-height:1.45}
+.wsheet .wgram li::before{content:counter(g);position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--accent);font:700 12px/22px var(--font-meta);text-align:center}
+.wsheet .wgram li b{display:block}
+.wsheet .wgram li span{color:var(--muted);font-size:15px}
+.wsheet .wnote{font-size:13px;margin:8px 0 0}
+.wsheet .wocc{margin:0 0 8px;line-height:1.5}
+.wsheet .wex{margin:0 0 8px;line-height:1.6;font-size:15px}
+.wsheet .wex a{font-family:var(--font-meta);font-weight:700;color:var(--ink);text-decoration:underline}

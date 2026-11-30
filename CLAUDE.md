@@ -38,6 +38,8 @@ js/video.js           player do vídeo (VideoPlayer.mount): frases sincronizadas
 js/app.js             app: estado (localStorage verbo.state), configurações (verbo.settings), rotas (#/...), telas
 js/data/jonas.js          conteúdo: intro, texto 2026, notas, comentários, autores
 js/data/jonas-fontes.js   Almeida 1911 + hebraico (WLC via STEPBible TAHOT, CC BY) com glosas PT
+js/data/jonas-lexico.js   GERADO: Strong/morfologia por palavra + palavras-base (significado PT, ocorrências)
+js/hebraico.js            gramática em PT e pronúncia da ficha da palavra
 js/data/jonas-jogo.js     roteiro do jogo (passos)
 js/data/jonas-video.js    roteiro do vídeo (beats)
 js/data/jonas-narracao.js GERADO: onde cada frase começa/termina no mp3 (não editar à mão)
@@ -59,6 +61,12 @@ assets/dore/          gravuras de Doré (NÃO usadas mais; navio.jpg está corro
 - Comparar vozes: `tools/amostras/index.html` (abrir por http://localhost:5173/tools/amostras/).
 - server.js agora aceita Range (necessário pra pular no áudio) e `PORT=xxxx`.
 
+## Hebraico conectado
+- Dados: `tools/stepbible/` (TAHOT completo + TBESH, baixados do GitHub STEPBible/STEPBible-Data; NÃO publicado).
+- `node tools/extrai-lexico.js Jon jonas` → bruto (Strong, morfologia, ocorrências no AT inteiro); `tools/lexico-pt-<livro>.json` = significados em PT escritos à mão a partir do hebraico (um por palavra-base); `node tools/monta-lexico.js jonas Jon` → `js/data/jonas-lexico.js` (64 KB). O monta recusa se faltar significado em PT.
+- `js/hebraico.js`: decodifica a morfologia do TAHOT em português (tronco/tipo do verbo, pessoa, prefixos/sufixos) e faz a pronúncia (speechSynthesis he-IL). Ficha da palavra: `openWord()` em app.js.
+- Para outro livro: rodar os dois scripts com o código do livro (Amo, Rut...) e escrever o `lexico-pt-<livro>.json` (só palavras-base novas; reaproveitar as de Jonas). Grego (NT) vai precisar do TAGNT + TBESG.
+
 ## Formatos de conteúdo
 - **Jogo** (`JOGOS.<livro>.caps[n].passos`): `{cena, n:'narração', ref}` | `{s:'jonas', t:'fala'}` (balão; vozes: narrador, jonas, hirao, capitao, rei, povo, deus) | `{mini:'tipo', i:'instrução', ref, xp, after?, then?:'cena-depois'}` | `{q:{q,ops,certa,xp}}` | `{dark:true}` (começa escuro) | `{end:{licao, reflexao?}}`.
 - **Vídeo** (`VIDEOS.<livro>.beats`): `{cap?, mus?, cena, cam:in|out|pl|pr, tr?:flash|wipe|push|iris|zoom|stripes|shutter, f:'fala', k:'texto *destaque*', big?, pos?:'bottom', ov?:mapa-oposto|mapa-rota|conta:N|sorte|planta, sfx?, shake?}`. `palavra@ancora` faz a palavra aparecer quando o narrador diz a âncora (ex.: `*40*@quarenta`).
@@ -78,12 +86,12 @@ assets/dore/          gravuras de Doré (NÃO usadas mais; navio.jpg está corro
 ## Status (30/11/2026)
 - Jonas completo: leitor, intro, notas, comentários, jogo (4 caps, 18 minijogos), vídeo (~2 min), memorização, perfil, personalização.
 - Testado em desktop e emulação de celular; som e iPhone real parcialmente testados pelo Matheus.
-- Pendências conhecidas: sensores/microfone só funcionam com `https`; clicar numa palavra do hebraico ainda não abre nada.
+- Pendências conhecidas: sensores/microfone só funcionam com `https`.
 
 ## Próximos passos (aprovados pelo Matheus)
 1. **Publicar no GitHub Pages** (https) — destrava sensores/microfone no iPhone e "Adicionar à Tela de Início".
 2. **Fechar Jonas**: jogar tudo no iPhone; ~~texto 2026~~ revisado (30/11, fiel ao hebraico); ~~comentários~~ revisados (30/11: fontes conferidas; Nicodemus REMOVIDO de Jonas por não ter obra/pregação verificável sobre o livro — volta em livros onde houver fonte real); ~~glosas do hebraico~~ revisadas (30/11: 96 de 688 corrigidas direto do hebraico, alinhadas ao texto 2026).
-3. **Hebraico conectado** (fazer junto): tocar na palavra abre resumo (lema, Strong, gramática em PT, significado) + onde mais aparece na Bíblia + pronúncia. Fonte: STEPBible TAHOT/TAGNT (CC BY) — colunas de Strong, morfologia e léxico.
+3. ~~Hebraico conectado~~ FEITO (30/11): tocar numa palavra (aba Hebraico ou "Ver no hebraico") abre ficha com palavra-base, significado em PT, gramática em PT, ocorrências no AT + exemplos, outros versículos de Jonas e "Ouvir" (voz hebraica do aparelho, se houver; iPhone tem). +3 XP por palavra-base nova; conquista "Garimpeiro" (20 palavras). Ver seção Hebraico conectado.
 4. **"Fábrica" de livros**: separar motor × conteúdo; baixar Almeida 1911 completa (api.getbible.net/v2/almeida) e TAHOT/TAGNT completos.
 5. **Próximo livro: Amós** (voz direta do pastor de Tecoa; 9 caps). Depois Rute.
 6. **Plano de leitura + lembretes**, **diário** (reflexões + grifos com exportação), **sincronizar entre aparelhos** (conta), **app na App Store** no futuro.
