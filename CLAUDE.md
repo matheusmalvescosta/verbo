@@ -35,7 +35,10 @@ js/motion.js          motor de cenas em camadas (Motion.Stage): cada peça móve
 js/audio.js           som 100% sintetizado (Web Audio): ambientes por cena, efeitos, balbucio por personagem, trilha procedural (6 climas) com "ducking". Desbloqueio iOS (touchend + áudio silencioso)
 js/game.js            motor do jogo (Game.mount) + 18 minijogos (MINI{})
 js/video.js           player do vídeo (VideoPlayer.mount): frases sincronizadas com a fala, 7 transições, câmera, contadores, mapa
-js/app.js             app: estado (localStorage verbo.state), configurações (verbo.settings), rotas (#/...), telas
+js/app.js             app: estado (localStorage verbo.state, v2 com chaves por livro), configurações (verbo.settings), rotas, telas, busca/seletor
+js/biblia.js          GERADO: catálogo dos 66 livros (id, nome, abv, grupo, versículos por capítulo)
+js/livros.js          PRONTOS (livros com pacote completo + lista de arquivos) e carregador Livros.carregar(id)
+js/data/almeida/<id>.js  GERADO: Almeida 1911 de cada livro (66 arquivos, 3,8 MB; carregados só quando o livro abre)
 js/data/jonas.js          conteúdo: intro, texto 2026, notas, comentários, autores
 js/data/jonas-fontes.js   Almeida 1911 + hebraico (WLC via STEPBible TAHOT, CC BY) com glosas PT
 js/data/jonas-lexico.js   GERADO: Strong/morfologia por palavra + palavras-base (significado PT, ocorrências)
@@ -67,6 +70,18 @@ assets/dore/          gravuras de Doré (NÃO usadas mais; navio.jpg está corro
 - `js/hebraico.js`: decodifica a morfologia do TAHOT em português (tronco/tipo do verbo, pessoa, prefixos/sufixos) e faz a pronúncia (speechSynthesis he-IL). Ficha da palavra: `openWord()` em app.js.
 - Para outro livro: rodar os dois scripts com o código do livro (Amo, Rut...) e escrever o `lexico-pt-<livro>.json` (só palavras-base novas; reaproveitar as de Jonas). Grego (NT) vai precisar do TAGNT + TBESG.
 
+## Fábrica de livros e navegação (30/11/2026)
+- Todo livro abre na Almeida 1911 (`node tools/gera-almeida.js` gera `js/data/almeida/*.js` e `js/biblia.js` a partir de `tools/almeida/almeida.json`, baixado de api.getbible.net/v2/almeida.json; a pasta tools não é publicada).
+- Livro com pacote completo = entrada em `window.PRONTOS` (js/livros.js) com `arquivos` (mesmos formatos de Jonas: BOOKS, SOURCES, LEXICO, JOGOS, VOZES_JOGO, VIDEOS, NARRACAO, todos com a chave = id), `tagline`, `original` ('Hebraico'/'Grego'), `jogo`, `video`. Os dados são carregados sob demanda (index.html NÃO carrega mais os arquivos de Jonas).
+- No app, `K` = livro aberto (usarLivro). Chaves do progresso: read/games `id.cap`, memo `id:ref`, marks `id|aba:ref`. Estado antigo (só Jonas) é migrado sozinho (S0.v < 2).
+- Rotas: `#/` início · `#/biblia[/AT|NT]` encontrar · `#/livro/<id>` · `#/ler/<id>/<cap>[/<vers>]` (rola e pisca o versículo) · `#/jogar/<id>/<cap>` · `#/video/<id>` · `#/decorar/<id>[/<n>]` · `#/perfil`. Jogo/vídeo de livro sem pacote redirecionam pro livro ativo.
+- UX pedida pelo Matheus ("página inicial com muita informação", "difícil achar livro/capítulo/versículo"): início enxuto (título, nível, BUSCA, continuar, missões recolhidas, livros completos, AT/NT); menu de baixo com aba **Bíblia**; seletor livro → capítulo → versículo (página e painel); busca entende "jo 3:16" (João), "jó 3", "sl 23", "1 sm 3", "jn 2:9"; no leitor, o título abre o seletor e há setas de capítulo anterior/próximo; página do livro com resumo + lista de capítulos e o resto em seções que abrem (details).
+
+## Personalizar (4 abas) — 30/11/2026
+- **Aparência** (tema, cores, fontes da interface, cantos, grão, animações) · **Leitura** (fonte/tamanho do texto, versículos, capítulo, grifo, "começar pela versão": 2026/Almeida/última usada → T.abrirEm, T.ultAba) · **Estante** (como os livros aparecem) · **Sons e toque** (som, volume, vozes do jogo T.gVoz, velocidade do texto do jogo T.gVel, vibração Haptic.set).
+- Estante: 3 estilos bem diferentes (T.pkStyle): **Lista** (nomes agrupados), **Estante** (lombadas coloridas por grupo, altura = tamanho do livro, livro completo em destaque), **Sumário** (índice de Bíblia impressa, 2 colunas, serifado). Opções: T.pkTest abas|seguido (Novo Testamento logo depois do Antigo, só rolar — pedido do Matheus), T.pkOrder biblica|alfa|tamanho, T.pkGroups, T.pkTop (completos primeiro), T.pkInfo caps|prog|nada, T.pkNum compacto|normal|grande, T.pkVerso perguntar|direto. Prévia ao vivo dentro da aba; muda a página Bíblia na hora.
+- Grupo dos 5 primeiros livros = "Pentateuco". No leitor, o botão "Resumo e contexto de <livro>" fica acima das versões.
+
 ## Formatos de conteúdo
 - **Jogo** (`JOGOS.<livro>.caps[n].passos`): `{cena, n:'narração', ref}` | `{s:'jonas', t:'fala'}` (balão; vozes: narrador, jonas, hirao, capitao, rei, povo, deus) | `{mini:'tipo', i:'instrução', ref, xp, after?, then?:'cena-depois'}` | `{q:{q,ops,certa,xp}}` | `{dark:true}` (começa escuro) | `{end:{licao, reflexao?}}`.
 - **Vídeo** (`VIDEOS.<livro>.beats`): `{cap?, mus?, cena, cam:in|out|pl|pr, tr?:flash|wipe|push|iris|zoom|stripes|shutter, f:'fala', k:'texto *destaque*', big?, pos?:'bottom', ov?:mapa-oposto|mapa-rota|conta:N|sorte|planta, sfx?, shake?}`. `palavra@ancora` faz a palavra aparecer quando o narrador diz a âncora (ex.: `*40*@quarenta`).
@@ -92,7 +107,7 @@ assets/dore/          gravuras de Doré (NÃO usadas mais; navio.jpg está corro
 1. **Publicar no GitHub Pages** (https) — destrava sensores/microfone no iPhone e "Adicionar à Tela de Início".
 2. **Fechar Jonas**: jogar tudo no iPhone; ~~texto 2026~~ revisado (30/11, fiel ao hebraico); ~~comentários~~ revisados (30/11: fontes conferidas; Nicodemus REMOVIDO de Jonas por não ter obra/pregação verificável sobre o livro — volta em livros onde houver fonte real); ~~glosas do hebraico~~ revisadas (30/11: 96 de 688 corrigidas direto do hebraico, alinhadas ao texto 2026).
 3. ~~Hebraico conectado~~ FEITO (30/11): tocar numa palavra (aba Hebraico ou "Ver no hebraico") abre ficha com palavra-base, significado em PT, gramática em PT, ocorrências no AT + exemplos, outros versículos de Jonas e "Ouvir" (voz hebraica do aparelho, se houver; iPhone tem). +3 XP por palavra-base nova; conquista "Garimpeiro" (20 palavras). Ver seção Hebraico conectado.
-4. **"Fábrica" de livros**: separar motor × conteúdo; baixar Almeida 1911 completa (api.getbible.net/v2/almeida) e TAHOT/TAGNT completos.
+4. ~~"Fábrica" de livros~~ FEITO (30/11): motor × conteúdo separados, Almeida completa, nova navegação (ver seção Fábrica). Falta: grego do NT (TAGNT + TBESG) quando o primeiro livro do NT entrar.
 5. **Próximo livro: Amós** (voz direta do pastor de Tecoa; 9 caps). Depois Rute.
 6. **Plano de leitura + lembretes**, **diário** (reflexões + grifos com exportação), **sincronizar entre aparelhos** (conta), **app na App Store** no futuro.
 7. ~~Narração melhor e gratuita~~ FEITO (30/11/2026): Chatterbox, vídeo + 43 falas do jogo com voz por personagem (ver seção Vozes). Pendente: o Matheus ouvir tudo no iPhone; opcional: voz nas instruções dos minijogos. Evitar ferramentas de "engenharia reversa" do ElevenLabs/Edge (violam termos).

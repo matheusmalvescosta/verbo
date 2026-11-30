@@ -30,7 +30,12 @@
     worm:'<path d="M3 15c2-4.5 4-4.5 6 0s4 4.5 6 0 4-4.5 6 0"/><circle cx="20" cy="13.5" r=".9" fill="currentColor"/>',
     sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
     pad:'<rect x="2.5" y="7" width="19" height="10" rx="5"/><path d="M7.5 10v4M5.5 12h4"/><circle cx="15.5" cy="11" r="1" fill="currentColor"/><circle cx="17.5" cy="13" r="1" fill="currentColor"/>',
-    arrow:'<path d="M4 12h15M13 6l6 6-6 6"/>'
+    arrow:'<path d="M4 12h15M13 6l6 6-6 6"/>',
+    search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/>',
+    left:'<path d="M15 5l-7 7 7 7"/>',
+    right:'<path d="M9 5l7 7-7 7"/>',
+    down:'<path d="M5 9l7 7 7-7"/>',
+    bible:'<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19M12 6.5v7M9.5 9h5"/>'
   };
   window.ICON = (name, size) => `<svg class="ico" viewBox="0 0 24 24" width="${size||'1em'}" height="${size||'1em'}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[name]||''}</svg>`;
   const paint = root => (root||document).querySelectorAll('[data-i]').forEach(el => { if (!el.dataset.iDone) { el.innerHTML = ICON(el.dataset.i); el.dataset.iDone = 1; } });

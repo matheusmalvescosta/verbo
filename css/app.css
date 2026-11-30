@@ -606,7 +606,7 @@ mark.hl{color:inherit;padding:0 1px;border-radius:2px;cursor:pointer;-webkit-box
   body.drawer-open .bottomnav{left:calc(50% - 210px)}
   main,.topbar{transition:margin-right .45s var(--ease)}
 }
-@media (max-width:899px){ .sheet.side{max-height:58vh} }
+@media (max-width:899px){ .sheet.side{max-height:80vh} .set-preview.pk{max-height:170px} }
 .char.clickable{text-align:left;font:inherit;color:inherit;cursor:pointer}
 .char.clickable:hover{background:var(--accent);color:var(--accent-ink)}
 .char.clickable:hover p{color:inherit}
@@ -797,3 +797,168 @@ mark.hl{color:inherit;padding:0 1px;border-radius:2px;cursor:pointer;-webkit-box
 .wsheet .wocc{margin:0 0 8px;line-height:1.5}
 .wsheet .wex{margin:0 0 8px;line-height:1.6;font-size:15px}
 .wsheet .wex a{font-family:var(--font-meta);font-weight:700;color:var(--ink);text-decoration:underline}
+
+/* ---------- Fábrica de livros: início enxuto, busca, seletor livro → capítulo → versículo ---------- */
+.home2 .h2top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding:18px 0 6px}
+.home2 .h2top h1{font-size:clamp(44px,9vw,96px);margin:.35em 0 0;line-height:1}
+.home2 .h2top h1 em{font-style:normal;background:var(--accent);color:var(--accent-ink);padding:.08em .08em 0}
+.h2lvl{display:flex;align-items:center;gap:12px;padding:10px 14px;border:1.5px solid var(--ink);border-radius:var(--radius);background:var(--surface);text-decoration:none;min-width:230px}
+.h2lvl span{display:grid;line-height:1.1}
+.h2lvl small{font-family:var(--font-meta);font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.h2lvl b{font-family:var(--font-display);font-size:24px}
+.h2lvl .bar{flex:1;height:8px;display:block}
+.h2search{margin-top:18px;width:100%;display:flex;align-items:center;gap:12px;padding:15px 18px;border:2px solid var(--ink);border-radius:var(--radius);background:var(--surface);color:var(--muted);font:inherit;font-size:16px;text-align:left;cursor:pointer;transition:box-shadow .2s var(--ease),transform .2s var(--ease)}
+.h2search .ico{width:20px;height:20px;color:var(--ink)}
+.h2search:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.h2miss{margin-top:22px;border:1.5px solid var(--ink);border-radius:var(--radius);background:var(--surface);padding:0 14px}
+.h2miss summary{list-style:none;display:flex;align-items:center;gap:10px;padding:14px 0;cursor:pointer;font-weight:700}
+.h2miss summary::-webkit-details-marker{display:none}
+.h2miss summary .muted{margin-left:auto;font-family:var(--font-meta);font-size:13px;font-weight:400}
+.h2miss summary .ico,.acc summary .ico{transition:transform .25s var(--ease)}
+.h2miss[open] summary .ico,.acc[open] summary .ico{transform:rotate(180deg)}
+.h2miss .missions{padding-bottom:14px;gap:8px}
+.h2miss .mission{padding:11px 12px}
+.bookcard{border:2px solid var(--ink);border-radius:var(--radius);background:var(--surface);overflow:hidden}
+.bookcard .bc-main{display:grid;gap:6px;padding:16px 18px 14px;text-decoration:none}
+.bookcard .bc-main .display{font-size:46px;line-height:1}
+.bookcard .bc-main p{margin:0;line-height:1.5}
+.bookcard .bc-acts{display:flex;gap:8px;flex-wrap:wrap;padding:12px 18px 16px;border-top:1.5px solid var(--line)}
+.h2bible{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.h2bible a{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:10px;padding:14px 16px;border:1.5px solid var(--ink);border-radius:var(--radius);background:var(--surface);text-decoration:none}
+.h2bible a b{font-size:17px}
+.h2bible a span{grid-column:1;color:var(--muted);font-size:13px}
+.h2bible a .ico{grid-row:1/3;grid-column:2;width:20px;height:20px}
+.h2bible a:hover{background:var(--accent);color:var(--accent-ink)}
+
+/* seletor */
+.picker .pk-search{display:flex;align-items:center;gap:10px;padding:12px 14px;border:2px solid var(--ink);border-radius:var(--radius);background:var(--surface)}
+.picker .pk-search .ico{width:20px;height:20px;flex:none}
+.picker .pk-search input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:16px;color:var(--ink);outline:none}
+.picker .pk-seg{margin:12px 0 4px;display:grid;grid-template-columns:1fr 1fr}
+.picker .pk-seg button{padding:9px 10px;font-size:13.5px;font-weight:600}
+.picker .pk-g{font-family:var(--font-meta);font-size:11.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
+.picker .pk-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px}
+.picker .pk-row{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);text-decoration:none;min-height:42px}
+.picker .pk-row:hover{border-color:var(--ink)}
+.picker .pk-row.pronto{border-color:var(--ink);box-shadow:3px 3px 0 var(--accent)}
+.picker .pk-abv{font-family:var(--font-meta);font-size:12px;font-weight:700;min-width:30px;color:var(--muted)}
+.picker .pk-nm{font-weight:600}
+.picker .pk-meta{margin-left:auto;font-family:var(--font-meta);font-size:11.5px;color:var(--muted);white-space:nowrap}
+.picker .pk-meta i{font-style:normal;color:var(--ink);background:var(--accent);padding:1px 5px;border-radius:4px}
+.picker .pk-jump{display:flex;align-items:center;gap:10px;margin:14px 0 4px;padding:14px 16px;border:2px solid var(--ink);border-radius:var(--radius);background:var(--accent);color:var(--accent-ink);text-decoration:none;font-size:16px}
+.picker .pk-jump .ico{width:18px;height:18px}
+.picker .pk-empty{margin:18px 0}
+.picker .pk-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.picker .pk-head b{font-family:var(--font-display);font-size:28px;text-transform:uppercase;line-height:1}
+.picker .pk-back{display:inline-flex;align-items:center;gap:4px;border:1.5px solid var(--ink);background:transparent;border-radius:99px;padding:6px 12px 6px 8px;font:inherit;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer}
+.picker .pk-back .ico{width:16px;height:16px}
+.picker .pk-about{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 4px;padding:12px 14px;border:1.5px dashed var(--ink);border-radius:var(--radius);text-decoration:none;font-size:14px}
+.picker .pk-about .ico{width:16px;height:16px;flex:none}
+.picker .pk-all{width:100%;margin-top:8px}
+.numgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:6px}
+.numgrid button,.numgrid a{height:48px;display:grid;place-items:center;border:1.5px solid var(--ink);border-radius:10px;background:var(--surface);font:inherit;font-family:var(--font-meta);font-size:15px;font-weight:700;color:var(--ink);text-decoration:none;cursor:pointer}
+.numgrid button:hover,.numgrid a:hover{background:var(--ink);color:var(--bg)}
+.numgrid .lido{background:var(--accent);color:var(--accent-ink)}
+.picker.in-sheet{margin-top:6px}
+
+/* leitor: título que abre o seletor + setas */
+.rtop .rtitle{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;border:0;background:transparent;color:var(--ink);cursor:pointer;padding:4px 6px;border-radius:10px;min-width:0}
+.rtop .rtitle .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rtop .rtitle .ico{width:20px;height:20px;flex:none}
+.rtop .rtitle:hover{background:var(--surface)}
+.rtop .rnav{width:42px;height:42px;flex:none;display:grid;place-items:center;border:1.5px solid var(--ink);border-radius:50%;background:var(--surface);color:var(--ink);cursor:pointer}
+.rtop .rnav .ico{width:20px;height:20px}
+.rtop .rnav:disabled{opacity:.3;cursor:default}
+.tabs.one button{cursor:default}
+.v.flash,.heb-verse.flash{animation:vflash 2.4s var(--ease)}
+@keyframes vflash{0%,35%{background:var(--accent);box-shadow:0 0 0 4px var(--accent)}100%{background:transparent;box-shadow:0 0 0 0 transparent}}
+.loading{padding:40px 0}
+
+/* página do livro: capítulos em lista + seções que abrem */
+.chaplist{display:grid;gap:8px}
+.cl-row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;padding:12px 14px;border:1.5px solid var(--ink);border-radius:var(--radius);background:var(--surface);text-decoration:none}
+.cl-row:hover{transform:translateX(3px)}
+.cl-n{width:38px;height:38px;border-radius:10px;background:var(--ink);color:var(--accent);display:grid;place-items:center;font-family:var(--font-display);font-size:20px}
+.cl-t{display:grid;gap:2px;min-width:0}
+.cl-t small{color:var(--muted);font-size:13.5px;line-height:1.4}
+.cl-st{display:grid;gap:3px;justify-items:end}
+.cl-st i{font-style:normal;font-family:var(--font-meta);font-size:11px;white-space:nowrap}
+.cl-st .ico{width:12px;height:12px;vertical-align:-1px}
+.accs{display:grid;gap:8px;margin-top:28px}
+.acc{border:1.5px solid var(--ink);border-radius:var(--radius);background:var(--surface);padding:0 16px}
+.acc summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 0;cursor:pointer;font-weight:700;font-size:16px}
+.acc summary::-webkit-details-marker{display:none}
+.acc[open]{padding-bottom:16px}
+.acc .purpose{font-size:18px}
+@media (max-width:560px){
+  .h2lvl{min-width:0;width:100%}
+  .home2 .h2top h1{font-size:46px}
+  .picker .pk-lista{grid-template-columns:1fr}
+  .cl-st{display:none}
+  .book2 .bhero{min-height:46vh}
+}
+
+/* ---------- Leitor: atalho pro resumo do livro ---------- */
+.rbook{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:8px 12px;border:1.5px dashed var(--ink);border-radius:99px;text-decoration:none;font-size:13.5px;color:var(--ink)}
+.rbook .ico{width:16px;height:16px;flex:none}
+.rbook span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rbook:hover{background:var(--accent);color:var(--accent-ink);border-style:solid}
+
+/* ---------- Personalizar em abas ---------- */
+.set-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;margin:12px 0 2px;border:1.5px solid var(--ink);border-radius:12px;background:var(--surface)}
+.set-tabs button{border:0;background:transparent;border-radius:9px;padding:9px 4px;font:inherit;font-size:12.5px;font-weight:700;color:var(--ink);cursor:pointer;line-height:1.15}
+.set-tabs button.on{background:var(--ink);color:var(--bg)}
+.field.wide{display:grid;grid-template-columns:1fr;gap:8px;align-items:start}
+.field.wide label small{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:2px;line-height:1.35}
+.field.wide .seg{display:flex;flex-wrap:wrap}
+.set-preview.pk{max-height:300px;overflow:auto;padding:10px}
+.set-preview.pk .pk-search{display:none}
+.pkstyles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pkstyle{display:grid;gap:4px;align-content:start;text-align:left;padding:10px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);font:inherit;color:var(--ink);cursor:pointer}
+.pkstyle.on{border-color:var(--ink);box-shadow:3px 3px 0 var(--accent)}
+.pkstyle b{font-size:14px}
+.pkstyle small{font-size:11.5px;color:var(--muted);line-height:1.3}
+.pkstyle .art{height:54px;display:flex;gap:3px;align-items:flex-end;padding:6px;border-radius:8px;background:var(--bg);margin-bottom:4px;overflow:hidden}
+.pkstyle .a-lista{flex-direction:column;align-items:stretch;justify-content:center}
+.pkstyle .a-lista i{height:7px;border-radius:3px;background:var(--line);border-left:8px solid var(--ink)}
+.pkstyle .a-estante b{flex:1;border-radius:2px;background:var(--ink)}
+.pkstyle .a-estante b:nth-child(1){height:60%}.pkstyle .a-estante b:nth-child(2){height:90%;background:var(--accent)}.pkstyle .a-estante b:nth-child(3){height:70%}.pkstyle .a-estante b:nth-child(4){height:100%;opacity:.6}.pkstyle .a-estante b:nth-child(5){height:55%}.pkstyle .a-estante b:nth-child(6){height:80%;opacity:.6}.pkstyle .a-estante b:nth-child(7){height:65%}.pkstyle .a-estante b:nth-child(8){height:95%}
+.pkstyle .a-sumario{display:grid;grid-template-columns:1fr 1fr;gap:5px 8px;align-content:center}
+.pkstyle .a-sumario u{height:2px;border-bottom:2px dotted var(--ink);text-decoration:none}
+
+/* ---------- Estante: título de testamento (modo em sequência) ---------- */
+.picker .pk-test{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:26px 0 0;padding:10px 0 6px;border-bottom:3px solid var(--ink);font-family:var(--font-display);font-size:26px;text-transform:uppercase;line-height:1}
+.picker .pk-test:first-child{margin-top:12px}
+.picker .pk-test small{font-family:var(--font-meta);font-size:12px;text-transform:none;color:var(--muted)}
+.picker .destaque{padding-bottom:4px}
+
+/* estilo 2: Estante (lombadas coloridas, altura = tamanho do livro) */
+.picker .pk-estante{display:flex;flex-wrap:wrap;align-items:flex-end;gap:5px;padding:4px 0 10px;border-bottom:4px solid var(--ink)}
+.picker .pk-row.spine{--c:color-mix(in srgb, var(--ink) calc(18% + var(--gi) * 7%), var(--surface));width:46px;height:var(--h);min-height:0;padding:7px 4px;flex-direction:column;justify-content:space-between;align-items:center;gap:4px;border:1.5px solid var(--ink);border-radius:5px 5px 2px 2px;background:var(--c);color:var(--ink);box-shadow:none;transition:transform .2s var(--ease)}
+.picker .pk-row.spine:nth-child(even){--c:color-mix(in srgb, var(--ink) calc(12% + var(--gi) * 7%), var(--surface))}
+.picker .pk-row.spine:hover{transform:translateY(-6px)}
+.picker .pk-row.spine.pronto{background:var(--accent);color:var(--accent-ink)}
+.picker .sp-abv{font-family:var(--font-meta);font-size:11px;font-weight:700}
+.picker .sp-nm{writing-mode:vertical-rl;transform:rotate(180deg);font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:calc(var(--h) - 46px)}
+.picker .sp-n{font-family:var(--font-meta);font-size:10px;opacity:.75}
+.picker .pk-estante.pk-n-compacto .pk-row.spine{width:38px}
+.picker .pk-estante.pk-n-grande .pk-row.spine{width:56px}
+
+/* estilo 3: Sumário (índice de Bíblia impressa, em colunas, serifado) */
+.picker .pk-sumario{columns:2 140px;column-gap:22px;overflow:hidden;padding:2px 0 6px;font-family:'Literata',serif}
+.picker .pk-row.toc{display:flex;align-items:baseline;gap:6px;min-height:0;padding:5px 0;border:0;border-radius:0;background:transparent;box-shadow:none;break-inside:avoid}
+.picker .pk-row.toc:hover .tc-nm{text-decoration:underline}
+.picker .tc-nm{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.picker .tc-nm i{font-style:normal;font-family:var(--font-meta);font-size:10px;background:var(--accent);color:var(--accent-ink);padding:1px 4px;border-radius:3px;vertical-align:2px}
+.picker .tc-dots{flex:1;border-bottom:2px dotted var(--muted);transform:translateY(-4px);min-width:10px}
+.picker .tc-n{font-family:var(--font-meta);font-size:12px;color:var(--muted);white-space:nowrap}
+.picker .pk-row.toc.pronto .tc-nm{font-weight:700}
+
+/* tamanho dos números de capítulo/versículo */
+.numgrid.n-compacto{grid-template-columns:repeat(auto-fill,minmax(38px,1fr))}
+.numgrid.n-compacto button,.numgrid.n-compacto a{height:38px;font-size:13px;border-radius:8px}
+.numgrid.n-grande{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}
+.numgrid.n-grande button,.numgrid.n-grande a{height:64px;font-size:20px}
+@media (max-width:560px){ .set-tabs button{font-size:11.5px} .pkstyles{grid-template-columns:1fr 1fr 1fr} }
+@media (max-width:899px){ .set-preview.pk{max-height:180px} }
+.picker .pk-nota{margin:0 0 10px;padding:8px 10px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-size:12.5px;font-weight:600;line-height:1.35}

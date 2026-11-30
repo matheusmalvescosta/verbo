@@ -352,7 +352,7 @@
       const url = Sound.on ? vurl(voz, txt) : null;
       const run = (per, voiced) => {
         if (tok !== tTok) return;
-        if (!ctx.anim) { el.textContent = txt; done && done(); return; }
+        if (!ctx.anim || ctx.vel === 'instante') { el.textContent = txt; done && done(); return; }
         let k = 0, flap = false; el.textContent = '';
         typing = setInterval(() => { const c = txt[k++]; el.textContent = txt.slice(0, k);
           if (voiced) { if (cid && /[A-Za-zÀ-ú]/.test(c||'') && k % 3 === 0) { flap = !flap; stage.mouth(cid, flap); } }
@@ -361,8 +361,8 @@
         type.finish = () => { clearInterval(typing); typing = null; el.textContent = txt; shut(); done && done(); };
       };
       type.finish = null;
-      if (url) Sound.voice(url).then(v => run(v ? Math.max(18, v.dur * 1000 * .9 / txt.length) : 26, !!v));
-      else { Sound.voiceStop(); run(26, false); }
+      if (url) Sound.voice(url).then(v => run(v ? Math.max(18, v.dur * 1000 * .9 / txt.length) : (({ lento:44, rapido:13 })[ctx.vel] || 26), !!v));
+      else { Sound.voiceStop(); run(({ lento:44, rapido:13 })[ctx.vel] || 26, false); }
     }
     function narr(text, ref, opts={}){
       const top = $('#g2top'); top.classList.add('on'); top.classList.remove('dim');
