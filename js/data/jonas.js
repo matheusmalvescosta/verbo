@@ -38,15 +38,15 @@ window.BOOKS.jonas = {
   // Texto em português comum (São Paulo, 2026). Fiel ao hebraico; sem gírias exageradas.
   texto: {
     1: [
-      "O Senhor falou com Jonas, filho de Amitai:",
-      "— Levanta e vai pra Nínive, aquela cidade enorme, e denuncia o que está acontecendo lá, porque a maldade deles chegou até mim.",
-      "Mas Jonas levantou e foi fugir pra Társis, pra longe do Senhor. Desceu até Jope, achou um navio que ia pra Társis, pagou a passagem e embarcou, pra ir com eles pra Társis, longe da presença do Senhor.",
+      "A palavra do Senhor veio a Jonas, filho de Amitai:",
+      "— Levanta e vai pra Nínive, aquela cidade enorme, e denuncia a cidade, porque a maldade deles chegou até a minha presença.",
+      "Mas Jonas levantou e foi fugir pra Társis, pra longe do Senhor. Desceu até Jope, achou um navio que ia pra Társis, pagou a passagem e desceu pro navio, pra ir com eles pra Társis, longe da presença do Senhor.",
       "Só que o Senhor lançou um vento forte sobre o mar, e veio uma tempestade tão violenta que o navio estava a ponto de se partir.",
       "Os marinheiros ficaram apavorados, e cada um gritava pro seu deus. Jogaram a carga no mar pra deixar o navio mais leve. Enquanto isso, Jonas tinha descido pro porão, se deitado, e estava num sono pesado.",
       "O capitão foi até ele e disse: — Como você consegue dormir? Levanta e clama pro seu Deus! Quem sabe esse Deus se lembra da gente e a gente não morre.",
       "Aí os marinheiros disseram uns pros outros: — Vamos tirar a sorte pra descobrir por causa de quem veio essa desgraça. Tiraram a sorte, e caiu em Jonas.",
       "Então perguntaram: — Fala pra gente: por causa de quem veio essa desgraça? Qual é o seu trabalho? De onde você vem? Qual é a sua terra? De que povo você é?",
-      "Ele respondeu: — Eu sou hebreu e temo o Senhor, o Deus do céu, que fez o mar e a terra firme.",
+      "Ele respondeu: — Eu sou hebreu e temo o Senhor, o Deus do céu, que fez o mar e a terra seca.",
       "Os homens ficaram ainda mais apavorados e disseram: — O que foi que você fez?! Eles sabiam que ele estava fugindo do Senhor, porque ele mesmo tinha contado.",
       "E perguntaram: — O que a gente faz com você pra esse mar acalmar? Porque o mar ficava cada vez mais bravo.",
       "Ele disse: — Me peguem e me joguem no mar, que o mar vai acalmar. Eu sei que é por minha causa que essa tempestade enorme caiu em cima de vocês.",
@@ -54,7 +54,7 @@ window.BOOKS.jonas = {
       "Então clamaram ao Senhor: — Por favor, Senhor, não deixa a gente morrer por causa da vida desse homem, e não põe sobre nós a culpa de sangue inocente. Porque tu, Senhor, fizeste o que quiseste.",
       "Pegaram Jonas e jogaram no mar, e o mar parou com a fúria.",
       "Os homens sentiram um temor enorme do Senhor. Ofereceram um sacrifício ao Senhor e fizeram promessas a ele.",
-      "E o Senhor mandou um grande peixe engolir Jonas. Jonas ficou dentro do peixe três dias e três noites."
+      "E o Senhor providenciou um grande peixe pra engolir Jonas. Jonas ficou dentro do peixe três dias e três noites."
     ],
     2: [
       "Lá de dentro do peixe, Jonas orou ao Senhor, seu Deus.",
@@ -71,24 +71,24 @@ window.BOOKS.jonas = {
     3: [
       "A palavra do Senhor veio a Jonas pela segunda vez:",
       "— Levanta, vai pra Nínive, aquela cidade enorme, e anuncia lá a mensagem que eu vou te dar.",
-      "Jonas levantou e foi pra Nínive, conforme a palavra do Senhor. Nínive era uma cidade enorme até aos olhos de Deus: levava três dias pra atravessar.",
+      "Jonas levantou e foi pra Nínive, conforme a palavra do Senhor. Nínive era uma cidade enorme até para Deus: levava três dias pra atravessar.",
       "Jonas começou a entrar na cidade, andou um dia inteiro e anunciou: — Daqui a quarenta dias, Nínive vai ser destruída.",
       "E o povo de Nínive acreditou em Deus. Convocaram um jejum, e todos se vestiram de pano de saco, do mais importante ao mais simples.",
       "Quando a notícia chegou ao rei de Nínive, ele levantou do trono, tirou o manto, se cobriu de pano de saco e sentou na cinza.",
-      "E mandou anunciar em Nínive: \"Por decreto do rei e dos seus ministros: ninguém, nem gente nem animal, nem boi nem ovelha, prove nada. Ninguém come e ninguém bebe água.",
+      "E mandou anunciar em Nínive: \"Por decreto do rei e dos seus ministros: ninguém, nem gente nem animal, nem boi nem ovelha, prove coisa nenhuma: ninguém coma e ninguém beba água.",
       "Todos, gente e animais, se cubram de pano de saco e clamem a Deus com força. Cada um largue o seu mau caminho e a violência que está nas suas mãos.",
       "Quem sabe Deus volta atrás, desiste e acalma a sua ira, e a gente não morre.\"",
       "Deus viu o que eles fizeram, viu que largaram o mau caminho, e desistiu do mal que tinha dito que faria contra eles. E não fez."
     ],
     4: [
-      "Mas isso desagradou muito a Jonas, e ele ficou com raiva.",
+      "Mas aquilo pareceu um mal enorme pra Jonas, e ele ficou com raiva.",
       "Ele orou ao Senhor: — Ah, Senhor! Não era isso que eu dizia quando ainda estava na minha terra? Foi por isso que eu corri pra fugir pra Társis. Eu sabia que tu és um Deus misericordioso e compassivo, que demora pra ficar irado, cheio de amor leal, e que desiste de castigar.",
       "Agora, Senhor, tira a minha vida, por favor. Pra mim é melhor morrer do que viver.",
       "O Senhor respondeu: — Você acha certo ficar com tanta raiva?",
       "Jonas saiu da cidade e sentou do lado leste dela. Fez ali uma cabana e ficou sentado na sombra, esperando pra ver o que ia acontecer com a cidade.",
-      "O Senhor Deus fez crescer uma planta, que subiu por cima de Jonas pra fazer sombra na cabeça dele e livrá-lo do mal-estar. Jonas ficou muito feliz com a planta.",
-      "Mas no dia seguinte, ao amanhecer, Deus mandou um verme, que atacou a planta, e ela secou.",
-      "Quando o sol nasceu, Deus mandou um vento quente do leste. O sol bateu na cabeça de Jonas, e ele ficou tão fraco que desejou morrer. Disse: — Pra mim é melhor morrer do que viver.",
+      "O Senhor Deus providenciou uma planta, que cresceu por cima de Jonas pra fazer sombra na cabeça dele e livrá-lo do seu mal. Jonas ficou muito feliz com a planta.",
+      "Mas no dia seguinte, ao amanhecer, Deus providenciou um verme, que atacou a planta, e ela secou.",
+      "Quando o sol nasceu, Deus providenciou um vento quente do leste. O sol bateu na cabeça de Jonas, e ele ficou tão fraco que desejou morrer. Disse: — Pra mim é melhor morrer do que viver.",
       "Deus perguntou a Jonas: — Você acha certo ficar com tanta raiva por causa da planta? Ele respondeu: — Acho, sim. Estou com raiva até a morte.",
       "O Senhor disse: — Você tem pena dessa planta, que você não plantou nem fez crescer. Numa noite ela nasceu, e numa noite morreu.",
       "E eu não vou ter pena de Nínive, essa cidade enorme, onde tem mais de cento e vinte mil pessoas que não sabem distinguir a mão direita da esquerda, além de muitos animais?"
@@ -101,16 +101,16 @@ window.BOOKS.jonas = {
     "1.3": "Társis ficava provavelmente no sul da Espanha, o extremo oposto do mundo conhecido. Nínive ficava a leste; Jonas foi pro oeste o mais longe que dava. Repare no verbo \"descer\": desce a Jope, desce ao navio, desce ao porão (v.5), desce ao fundo do mar (2:6).",
     "1.9": "Ironia: Jonas confessa o Deus \"que fez o mar\" enquanto tenta fugir dele pelo mar.",
     "1.16": "Os marinheiros pagãos terminam o capítulo adorando o Senhor. A fuga do profeta acabou levando estrangeiros a Deus.",
-    "1.17": "O hebraico diz dag gadol, \"grande peixe\". O texto não diz \"baleia\". O foco não é a espécie, é que Deus \"designou\" (manah) o peixe, o mesmo verbo usado pra planta, o verme e o vento no cap. 4.",
+    "1.17": "O hebraico diz dag gadol, \"grande peixe\". O texto não diz \"baleia\". O foco não é a espécie, é que Deus \"providenciou\" (manah, designar) o peixe, o mesmo verbo usado pra planta, o verme e o vento no cap. 4.",
     "2.2": "Sheol: o mundo dos mortos, o lugar mais fundo e distante que um israelita conseguia imaginar.",
     "2.8": "\"Amor leal\" traduz hesed, a palavra-chave da aliança: amor fiel, que não desiste. Jonas vai usar a mesma palavra em 4:2, só que reclamando.",
     "2.9": "Esse é o centro do livro. A frase em hebraico tem só três palavras: yeshuʿatah laYHWH, \"salvação pertence ao Senhor\".",
-    "3.3": "\"Grande até aos olhos de Deus\" (literalmente \"grande para Deus\"). O texto mostra que Deus dá valor a essa cidade.",
+    "3.3": "\"Enorme até para Deus\" (literalmente \"grande para Deus\"). O texto mostra que Deus dá valor a essa cidade.",
     "3.4": "No hebraico a mensagem tem só cinco palavras. O verbo hafak (\"destruída\") também pode significar \"virada\", \"transformada\". E Nínive foi virada, mas pelo arrependimento.",
     "3.9": "\"Quem sabe\": o rei não presume a graça, ele aposta nela. É a mesma frase do capitão no 1:6.",
     "3.10": "\"Desistiu\" (niham): Deus não muda de caráter. Ele age exatamente como prometeu agir com quem se arrepende (Jeremias 18:7-8).",
     "4.2": "Jonas cita Êxodo 34:6-7, a descrição mais famosa de Deus no Antigo Testamento, mas usa como reclamação. O problema dele nunca foi não conhecer Deus; foi conhecer bem demais.",
-    "4.6": "Trocadilho: a planta livra Jonas do seu \"mal\" (raʿah), a mesma palavra usada pra maldade de Nínive e pro desagrado de Jonas (4:1).",
+    "4.6": "Trocadilho: a planta livra Jonas do seu \"mal\" (raʿah), a mesma palavra usada pra maldade de Nínive (1:2), pro \"mal\" de que Deus desistiu (3:10) e pro \"mal enorme\" que Jonas sentiu (4:1).",
     "4.11": "\"Não sabem distinguir a mão direita da esquerda\": gente moralmente perdida e indefesa, provavelmente incluindo as crianças. O livro termina com uma pergunta sem resposta. Quem responde é o leitor."
   },
 
