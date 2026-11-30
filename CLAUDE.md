@@ -82,7 +82,7 @@ assets/dore/          gravuras de Doré (NÃO usadas mais; navio.jpg está corro
 
 ## Próximos passos (aprovados pelo Matheus)
 1. **Publicar no GitHub Pages** (https) — destrava sensores/microfone no iPhone e "Adicionar à Tela de Início".
-2. **Fechar Jonas**: jogar tudo no iPhone; revisar texto 2026 e comentários (conferir resumos de Nicodemus — não há obra específica dele sobre Jonas); revisar glosas do hebraico (traduzidas do inglês).
+2. **Fechar Jonas**: jogar tudo no iPhone; ~~texto 2026~~ revisado (30/11, fiel ao hebraico); ~~comentários~~ revisados (30/11: fontes conferidas; Nicodemus REMOVIDO de Jonas por não ter obra/pregação verificável sobre o livro — volta em livros onde houver fonte real); falta revisar glosas do hebraico (traduzidas do inglês).
 3. **Hebraico conectado** (fazer junto): tocar na palavra abre resumo (lema, Strong, gramática em PT, significado) + onde mais aparece na Bíblia + pronúncia. Fonte: STEPBible TAHOT/TAGNT (CC BY) — colunas de Strong, morfologia e léxico.
 4. **"Fábrica" de livros**: separar motor × conteúdo; baixar Almeida 1911 completa (api.getbible.net/v2/almeida) e TAHOT/TAGNT completos.
 5. **Próximo livro: Amós** (voz direta do pastor de Tecoa; 9 caps). Depois Rute.

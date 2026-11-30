@@ -111,7 +111,7 @@ window.BOOKS.jonas = {
     "3.10": "\"Desistiu\" (niham): Deus não muda de caráter. Ele age exatamente como prometeu agir com quem se arrepende (Jeremias 18:7-8).",
     "4.2": "Jonas cita Êxodo 34:6-7, a descrição mais famosa de Deus no Antigo Testamento, mas usa como reclamação. O problema dele nunca foi não conhecer Deus; foi conhecer bem demais.",
     "4.6": "Trocadilho: a planta livra Jonas do seu \"mal\" (raʿah), a mesma palavra usada pra maldade de Nínive (1:2), pro \"mal\" de que Deus desistiu (3:10) e pro \"mal enorme\" que Jonas sentiu (4:1).",
-    "4.11": "\"Não sabem distinguir a mão direita da esquerda\": gente moralmente perdida e indefesa, provavelmente incluindo as crianças. O livro termina com uma pergunta sem resposta. Quem responde é o leitor."
+    "4.11": "\"Não sabem distinguir a mão direita da esquerda\": gente moralmente perdida e indefesa, provavelmente incluindo as crianças. O livro termina, em hebraico, com \"e muitos animais\": Deus se importa até com o gado da cidade inimiga. É uma pergunta sem resposta. Quem responde é o leitor."
   },
 
   // Comentários. Spurgeon: obra em domínio público. Demais: resumo de ideias, não citação literal.
@@ -121,8 +121,7 @@ window.BOOKS.jonas = {
     tolkien: { nome: "J. R. R. Tolkien", linha: "Católico · 1892–1973", tipo: "Resumo de ideias" },
     keller: { nome: "Tim Keller", linha: "Reformado (presbiteriano) · 1950–2023", tipo: "Resumo de ideias" },
     stott: { nome: "John Stott", linha: "Evangélico anglicano · 1921–2011", tipo: "Resumo de ideias" },
-    fee: { nome: "Gordon Fee", linha: "Pentecostal (Assembleias de Deus) · 1934–2022", tipo: "Resumo de ideias" },
-    nicodemus: { nome: "Augustus Nicodemus", linha: "Reformado (presbiteriano, Brasil) · 1960–", tipo: "Resumo de ideias" }
+    fee: { nome: "Gordon Fee", linha: "Pentecostal (Assembleias de Deus) · 1934–2022", tipo: "Resumo de ideias" }
   },
   comentarios: {
     "1.3": [
@@ -139,38 +138,36 @@ window.BOOKS.jonas = {
       { a: "stott", t: "A missão de Deus avança até pela desobediência de seus servos. Pra Stott, a Bíblia toda revela um Deus missionário, que quer ser conhecido por todos os povos, e Jonas é um retrato disso.", f: "Na linha de A Missão Cristã no Mundo Moderno (1975)" }
     ],
     "1.17": [
-      { a: "fee", t: "Fee e Stuart lembram que, nas narrativas bíblicas, Deus é o herói da história. A pergunta certa não é \"que peixe era esse?\", mas \"o que Deus está fazendo aqui?\". O peixe não é castigo; é o resgate.", f: "Entendes o que lês? (com Douglas Stuart)" },
-      { a: "lewis", t: "Lewis, em textos sobre a inspiração da Bíblia, chegou a sugerir que Jonas talvez devesse ser lido como uma narrativa com propósito moral, diferente da história dos Evangelhos. Muitos teólogos fiéis discordam dele aqui, porque Jesus trata Jonas como sinal histórico (Mateus 12:40-41). Vale saber que essa discussão existe.", f: "Ensaios e cartas sobre a inspiração das Escrituras" }
+      { a: "fee", t: "Fee e Stuart lembram que, nas narrativas bíblicas, Deus é o herói da história. A pergunta certa não é \"que peixe era esse?\", mas \"o que Deus está fazendo aqui?\". O peixe não é castigo; é o resgate.", f: "Entendes o que lês? (com Douglas Stuart), capítulo sobre as narrativas do Antigo Testamento" },
+      { a: "lewis", t: "Lewis achava que Jonas tem tão poucas pretensões de ser relato histórico quanto o livro de Jó, e por isso deveria ser lido de um jeito diferente dos Evangelhos. Muitos teólogos fiéis discordam dele aqui, porque Jesus trata Jonas como sinal histórico (Mateus 12:40-41). Vale saber que essa discussão existe.", f: "Teologia moderna e crítica bíblica (1959), em Reflexões Cristãs; carta a Clyde Kilby (1959)" }
     ],
     "2.2": [
-      { a: "nicodemus", t: "Na linha da pregação de Augustus Nicodemus: Deus disciplina os seus pra trazê-los de volta, não pra destruí-los. O fundo do mar foi o lugar onde Jonas finalmente voltou a orar.", f: "Resumo de ênfases de sua pregação expositiva" }
+      { a: "keller", t: "Pra Keller, a tempestade e o peixe não são vingança: são Deus correndo atrás do profeta fugitivo. A disciplina de Deus serve pra trazer de volta, não pra destruir. E foi no fundo do mar que Jonas finalmente voltou a orar.", f: "O Profeta Pródigo" }
     ],
     "2.9": [
-      { a: "spurgeon", t: "Spurgeon pregou um sermão inteiro sobre essa frase. A ideia central: a salvação é obra de Deus do começo ao fim. Ele planeja, ele executa, ele sustenta. Jonas aprendeu essa teologia num lugar onde não havia mais nada em que se apoiar: dentro do peixe. Spurgeon dizia que essa frase resume toda a doutrina da graça.", f: "Sermão nº 131, \"A salvação vem do Senhor\" (1857), adaptado" },
-      { a: "nicodemus", t: "Nicodemus, como reformado, enfatiza a soberania de Deus na salvação: o homem não se salva, ele é salvo. Jonas só entende isso quando está completamente impotente.", f: "Resumo de ênfases de sua pregação expositiva" }
+      { a: "spurgeon", t: "Spurgeon abre o sermão dizendo que Jonas aprendeu essa boa teologia num colégio estranho: na barriga do peixe, no fundo dos montes, com as algas enroladas na cabeça. A ideia central é que a salvação é obra de Deus do começo ao fim: ele planeja, ele executa e ele aplica no coração. Jonas aprendeu isso num lugar onde não havia mais nada em que se apoiar.", f: "Sermão nº 131, \"A salvação vem do Senhor\" (10 de maio de 1857), adaptado" }
     ],
     "2.10": [
-      { a: "tolkien", t: "Tolkien traduziu o livro de Jonas para a Jerusalem Bible (1966). Ele não deixou um comentário sobre o livro, mas criou a palavra \"eucatástrofe\": a virada repentina e alegre quando tudo parecia perdido. Pra ele, a ressurreição de Cristo é a maior eucatástrofe da história. O peixe devolvendo Jonas à terra é uma pequena amostra dela.", f: "Aplicação a partir de Sobre Contos de Fadas (1947)" }
+      { a: "tolkien", t: "Tolkien traduziu o livro de Jonas para a Jerusalem Bible (1966). Ele não deixou um comentário sobre o livro, mas criou a palavra \"eucatástrofe\": a virada repentina e alegre quando tudo parecia perdido. Pra ele, a ressurreição de Cristo é a maior eucatástrofe da história. O peixe devolvendo Jonas à terra é uma pequena amostra dela.", f: "Aplicação a partir de Sobre Histórias de Fadas (1947)" }
     ],
     "3.5": [
-      { a: "nicodemus", t: "Arrependimento verdadeiro não é só emoção: é mudança de rumo. O texto diz que Deus viu \"o que eles fizeram\" (3:10), que largaram o mau caminho.", f: "Resumo de ênfases de sua pregação expositiva" },
-      { a: "fee", t: "Repare que a mensagem de Jonas tem cinco palavras e nenhuma menção a perdão. Mesmo assim a cidade inteira se arrepende. Quem age na história é o Espírito de Deus, não a eloquência do pregador.", f: "Na linha de Entendes o que lês?" }
+      { a: "fee", t: "Fee e Stuart alertam: as narrativas da Bíblia mostram o que aconteceu, mas nem sempre ensinam que aquilo vai se repetir. Nínive não é uma fórmula de que toda pregação curta gera avivamento. É o relato do que Deus fez ali, e o herói continua sendo ele, não o pregador.", f: "Na linha de Entendes o que lês? (princípios para ler narrativas)" }
     ],
     "3.10": [
-      { a: "tolkien", t: "Mais uma eucatástrofe: quarenta dias pra destruição e, de repente, a graça. A cidade condenada é poupada.", f: "Aplicação a partir de Sobre Contos de Fadas" }
+      { a: "tolkien", t: "Mais uma eucatástrofe: quarenta dias pra destruição e, de repente, a graça. A cidade condenada é poupada.", f: "Aplicação a partir de Sobre Histórias de Fadas" }
     ],
     "4.2": [
       { a: "keller", t: "Jonas conhece a doutrina certa sobre Deus e fica com raiva dela. Keller diz que a raiz é identidade: Jonas valorizava mais a própria nação e a própria justiça do que o coração de Deus. A misericórdia pros outros parece injustiça quando a gente acha que merece mais que eles.", f: "O Profeta Pródigo" },
       { a: "lewis", t: "Em O Grande Abismo, Lewis mostra um homem que se recusa a entrar no céu porque encontrou lá alguém que, na opinião dele, não merecia estar ali. É o espírito de Jonas: preferir ficar de fora a aceitar uma graça que também é dada aos outros.", f: "Conexão com O Grande Abismo (The Great Divorce, 1945)" }
     ],
-    "4.4": [
-      { a: "spurgeon", t: "Spurgeon gostava de notar a paciência de Deus com o profeta emburrado: em vez de castigar, Deus faz uma pergunta. Deus não só discute com Jonas, ele educa Jonas.", f: "Ideias recorrentes em seus sermões, adaptado" }
+    "4.9": [
+      { a: "spurgeon", t: "Spurgeon usa essa pergunta pra examinar a nossa própria raiva. Existe raiva justa: contra o pecado, pelo mal que ele faz contra Deus. Mas a nossa raiva costuma correr solta, então vale perguntar se ela está certa. O remédio que ele sugere é levar o próprio gênio até a cruz e pedir que Deus o crucifique.", f: "Manhã e Noite (Morning and Evening), manhã de 13 de julho, adaptado" }
     ],
     "4.10": [
-      { a: "fee", t: "A história não termina com a resposta de Jonas, termina com a pergunta de Deus. Esse final aberto é proposital: o leitor é colocado no lugar de Jonas.", f: "Na linha de Entendes o que lês?" }
+      { a: "fee", t: "A história não termina com a resposta de Jonas, termina com a pergunta de Deus. Esse final aberto é proposital: o leitor é colocado no lugar de Jonas.", f: "Na linha de Como Ler a Bíblia Livro por Livro (com Douglas Stuart, 2002)" }
     ],
     "4.11": [
-      { a: "keller", t: "O livro termina, em hebraico, com \"e muitos animais\". Deus se importa até com o gado de Nínive. Se ele se importa com isso, quanto mais com pessoas, inclusive com aquelas que a gente acha impossível de amar.", f: "O Profeta Pródigo" },
+      { a: "keller", t: "Pra Keller, a pergunta final é feita a cada leitor: você ama quem Deus ama? Inclusive os de fora, os que pensam diferente e até os inimigos? A Nínive de cada um é diferente, mas a pergunta é a mesma.", f: "O Profeta Pródigo" },
       { a: "stott", t: "O Deus da Bíblia é o Deus de todas as nações. Jonas termina como um chamado pra Igreja amar e alcançar até os inimigos.", f: "Na linha de A Missão Cristã no Mundo Moderno" }
     ]
   },

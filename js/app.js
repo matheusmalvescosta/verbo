@@ -249,7 +249,7 @@ function vHome(){
     { h:'#/video/jonas', ic:ICON('film'), t:'Resumo animado', d:'O livro inteiro em 2 minutos, narrado.' },
     { h:'#/decorar/jonas', ic:ICON('star'), t:'Decorar', d:'Treine os versículos-chave de cada livro.' },
     { h:'#/ler/jonas/1?tab=original', ic:'א', t:'Hebraico e grego', d:'O texto original, palavra por palavra.' },
-    { h:'#/livro/jonas', ic:ICON('pen'), t:'Comentários', d:'Spurgeon, Lewis, Tolkien, Keller, Stott, Fee e Nicodemus.' }
+    { h:'#/livro/jonas', ic:ICON('pen'), t:'Comentários', d:'Spurgeon, Lewis, Tolkien, Keller, Stott e Fee.' }
   ];
   view.innerHTML = `<div class="page">
     <section class="hero">
