@@ -7,6 +7,11 @@ window.PRONTOS = {
     arquivos: ['js/data/jonas.js', 'js/data/jonas-fontes.js', 'js/data/jonas-lexico.js', 'js/data/jonas-jogo.js', 'js/data/jonas-vozes.js', 'js/data/jonas-video.js', 'js/data/jonas-narracao.js'],
     tagline: 'O profeta que fugiu de Deus e descobriu que a misericórdia dele é maior do que ele queria.',
     original: 'Hebraico', jogo: true, video: true
+  },
+  amos: {
+    arquivos: ['js/data/amos.js', 'js/data/amos-fontes.js', 'js/data/amos-lexico.js'],
+    tagline: 'Um criador de ovelhas do interior grita contra um país rico e religioso que esmaga os pobres.',
+    original: 'Hebraico', jogo: false, video: false, cena: 'cidade'
   }
 };
 

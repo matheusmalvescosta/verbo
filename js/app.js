@@ -24,6 +24,8 @@ const BIBLIA = window.BIBLIA;
 const PRINCIPAL = 'jonas';                 // livro completo usado quando nenhum outro está aberto (jogo, vídeo, missões)
 const livroAtivo = () => (S.last && S.last.id && Livros.pronto(S.last.id)) ? S.last.id : PRINCIPAL;
 const nCaps = id => Livros.info(id).v.length;
+// livro completo que tem jogo/vídeo (o ativo, se tiver; senão o primeiro que tiver)
+const comRecurso = rec => { const at = livroAtivo(); return window.PRONTOS[at][rec] ? at : (Object.keys(window.PRONTOS).find(id => window.PRONTOS[id][rec]) || PRINCIPAL); };
 
 /* ---------------- STATE ---------------- */
 const today = () => new Date().toISOString().slice(0,10);
@@ -475,8 +477,8 @@ function vHome(){
   const progLast = last && last.id ? Math.round(lidosDe(last.id) / nCaps(last.id) * 100) : 0;
   const missions = [
     { k:'read', t:'Ler um capítulo', h: last && last.id ? refHash(last.id, last.ch || 1) : `#/ler/${at}/${prox}`, xp:50 },
-    { k:'game', t:'Jogar uma cena', h:`#/jogar/${at}/${Array.from({length:caps},(_,i)=>i+1).find(c=>!S.games[`${at}.${c}`])||1}`, xp:60 },
-    { k:'video', t:'Assistir ao resumo animado', h:`#/video/${at}`, xp:80 },
+    { k:'game', t:'Jogar uma cena', h:`#/jogar/${comRecurso('jogo')}/${Array.from({length:caps},(_,i)=>i+1).find(c=>!S.games[`${at}.${c}`])||1}`, xp:60 },
+    { k:'video', t:'Assistir ao resumo animado', h:`#/video/${comRecurso('video')}`, xp:80 },
     { k:'memo', t:'Decorar um versículo', h:`#/decorar/${at}`, xp:40 }
   ];
   const feitas = missions.filter(m=>d[m.k]).length;
@@ -563,7 +565,7 @@ function vBook(){
   const count = k => Object.values(B.comentarios).flat().filter(c=>c.a===k).length;
   view.innerHTML = `<div class="page book2">
     <section class="bhero">
-      <div class="bg">${SCENE('tempestade', true)}</div>
+      <div class="bg">${SCENE(P.cena || 'tempestade', true)}</div>
       <div class="row"><span class="tag acc">${B.numero} / 66</span><span class="tag">${esc(K.cat.g)}</span><span class="tag">${B.capitulos} capítulos</span></div>
       <h1 class="display">${B.nome}</h1>
       <p class="tl">${esc(B.tagline)}</p>
@@ -818,7 +820,7 @@ async function route(){
   $$('#bottomnav a').forEach(a=>a.classList.toggle('on', a.dataset.nav===nav));
   const precisaLivro = ['livro','ler','jogar','video','decorar'].includes(p[0]);
   let id = p[1];
-  if (p[0] === 'jogar' || p[0] === 'video' || p[0] === 'decorar') { if (!id || !Livros.pronto(id) || (p[0]==='jogar' && !window.PRONTOS[id].jogo) || (p[0]==='video' && !window.PRONTOS[id].video)) { location.replace(`#/${p[0]}/${livroAtivo()}${p[0]==='jogar'?'/1':''}`); return; } }
+  if (p[0] === 'jogar' || p[0] === 'video' || p[0] === 'decorar') { if (!id || !Livros.pronto(id) || (p[0]==='jogar' && !window.PRONTOS[id].jogo) || (p[0]==='video' && !window.PRONTOS[id].video)) { location.replace(`#/${p[0]}/${p[0]==='decorar' ? livroAtivo() : comRecurso(p[0]==='jogar' ? 'jogo' : 'video')}${p[0]==='jogar'?'/1':''}`); return; } }
   if (precisaLivro) {
     if (!Livros.info(id)) { location.replace('#/biblia'); return; }
     const minha = ++rota;
@@ -832,8 +834,8 @@ async function route(){
   lastRoute = p[0];
   // atalhos do menu de baixo seguem o livro ativo
   const at = livroAtivo();
-  $('#bottomnav [data-nav="jogar"]').setAttribute('href', `#/jogar/${at}/1`);
-  $('#bottomnav [data-nav="video"]').setAttribute('href', `#/video/${at}`);
+  $('#bottomnav [data-nav="jogar"]').setAttribute('href', `#/jogar/${comRecurso('jogo')}/1`);
+  $('#bottomnav [data-nav="video"]').setAttribute('href', `#/video/${comRecurso('video')}`);
   if (p[0]==='livro') vBook();
   else if (p[0]==='ler') vReader(+p[2]||1, +p[3]||0);
   else if (p[0]==='jogar') vGame(+p[2]||1);
