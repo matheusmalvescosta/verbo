@@ -411,7 +411,7 @@ function vGame(ch){
     <div class="row" style="justify-content:space-between;margin-top:14px"><p class="muted" style="font-size:13px;margin:0;max-width:540px">${esc(J.intro)} No PC, Enter ou → também avançam.</p><div class="chapnav">${[1,2,3,4].map(c=>`<a href="#/jogar/jonas/${c}" class="${c===ch?'on':''}">${c}</a>`).join('')}</div></div>
   </div>`;
   const game = Game.mount($('#ghost'), cap, {
-    ch, anim: T.anim, soundCtl: soundCtl(), toast,
+    ch, anim: T.anim, soundCtl: soundCtl(), toast, vozes: window.VOZES_JOGO && window.VOZES_JOGO.jonas,
     onXP: (x, el) => addXP(x, el),
     openVerse: r => openVerse(r),
     getReflexao: () => S.reflexao, setReflexao: r => { S.reflexao = r; save(); },
@@ -429,16 +429,18 @@ function vGame(ch){
 /* ---------------- VIDEO (resumo contínuo) ---------------- */
 function vVideo(){
   const V = window.VIDEOS.jonas;
+  const N = VideoPlayer.narracao(V, window.NARRACAO && window.NARRACAO.jonas);
   S.last = { h:'#/video/jonas', label:'Resumo animado de Jonas', sub:'Vídeo' }; save();
   view.innerHTML = `<div class="page">
     <div class="eyebrow">Resumo em vídeo</div><div class="display" style="font-size:56px;margin-bottom:14px">Jonas</div>
     <div id="vhost"></div>
     <h2 class="sec">Capítulos</h2>
     <div class="missions vchaps" id="vchaps"></div>
-    <p class="disclaimer">${esc(V.creditos)} Narração com a voz em português do seu aparelho.</p>
+    <p class="disclaimer">${esc(V.creditos)} ${N ? `Narração: ${esc(N.voz)}.` : 'Narração com a voz em português do seu aparelho.'}</p>
   </div>`;
   let player;
   player = VideoPlayer.mount($('#vhost'), V, {
+    narracao: N,
     onChapters: (chs, fmt) => { $('#vchaps').innerHTML = chs.map((c,k)=>`<a class="mission" href="javascript:void 0" data-t="${c.t}" data-c="${esc(c.label)}"><span class="ck">${k+1}</span><span class="mt">${esc(c.label)}</span><span class="xp">${fmt(c.t)}</span></a>`).join(''); $$('#vchaps a').forEach(a=>a.onclick=()=>{ player.seek(+a.dataset.t); $('#vhost').scrollIntoView({behavior:'smooth', block:'center'}); }); },
     onBeat: (i, cap) => $$('#vchaps a').forEach(a=>a.classList.toggle('on', a.dataset.c===cap)),
     onEnd: () => { dly().video=1; if (!S.video) { S.video = true; save(); addXP(80, $('#vhost')); confetti(); } else save(); }

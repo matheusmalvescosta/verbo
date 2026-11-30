@@ -40,8 +40,24 @@ js/data/jonas.js          conteúdo: intro, texto 2026, notas, comentários, aut
 js/data/jonas-fontes.js   Almeida 1911 + hebraico (WLC via STEPBible TAHOT, CC BY) com glosas PT
 js/data/jonas-jogo.js     roteiro do jogo (passos)
 js/data/jonas-video.js    roteiro do vídeo (beats)
+js/data/jonas-narracao.js GERADO: onde cada frase começa/termina no mp3 (não editar à mão)
+audio/jonas-video.mp3     GERADO: narração do vídeo (todas as frases num arquivo só)
+audio/jonas-jogo/         GERADO: uma fala do jogo por mp3 (nome = hash)
+js/data/jonas-vozes.js    GERADO: quais falas do jogo têm áudio
+tools/                    NÃO publicado (.gitignore): Python venv, vozes Piper/Kokoro, gerar-narracao.py, amostras/
 assets/dore/          gravuras de Doré (NÃO usadas mais; navio.jpg está corrompido). Não publicar.
 ```
+
+## Vozes (pré-geradas, gratuitas) — APROVADO: Chatterbox
+- O Matheus reprovou Piper e Kokoro ("nenhuma é boa o suficiente") e aprovou o **Chatterbox Multilingual** (Resemble AI, licença MIT, permite uso comercial). Venv `tools/cb-venv` (precisa `setuptools<81` por causa do marcador de áudio "perth"). Roda na CPU (PC tem AMD RX 7600, sem CUDA): ~30–90 s por frase.
+- **Elenco** (voz clonada de 10 s de leitores brasileiros do LibriVox, domínio público; trechos em `tools/refs/raw`, cortes em `tools/refs`): ver `ELENCO` em `tools/chatterbox_voz.py` (narrador ab_13, jonas ab_19, hirao ab_29, capitao cb_04, rei ab_09, povo ab_21, deus cb_07 + eco). Trocar leitor = mudar ali e apagar os mp3 daquele personagem.
+- **Jogo**: `tools\cb-venv\Scripts\python.exe tools\gerar-jogo.py jonas` → `audio/jonas-jogo/<hash>.mp3` + `js/data/jonas-vozes.js`. Cobre `n`, `s/t` e `after` (instruções de minijogo não têm voz). Só gera o que falta (arquivo = hash de "voz|texto"). No app: `Sound.voice()` (Web Audio, toca fora do toque no iPhone), texto digita no ritmo da fala, boca mexe; sem arquivo → balbucio antigo.
+- **Vídeo**: `tools\cb-venv\Scripts\python.exe tools\gerar-narracao.py jonas chatterbox:ab_13`.
+- Descartados: XTTS/F5/Fish (licença não comercial), Edge TTS (uso não oficial). Azure (plano grátis F0, ~15 vozes pt-BR) ficou como alternativa: `tools/azure-amostras.js` + `tools/azure.json` (chave, não publicar).
+- Antigo/alternativo: `tools/tts-venv` (Piper/Kokoro) com `gerar-narracao.py jonas piper:faber`. Usa ffmpeg (instalado via winget).
+- O vídeo usa o mp3 como relógio (pular capítulo, velocidade com `preservesPitch`, fim pelo `ended`). Cada frase tem hash: se o texto mudou e não regerou, o app volta sozinho pra voz do aparelho (speechSynthesis).
+- Comparar vozes: `tools/amostras/index.html` (abrir por http://localhost:5173/tools/amostras/).
+- server.js agora aceita Range (necessário pra pular no áudio) e `PORT=xxxx`.
 
 ## Formatos de conteúdo
 - **Jogo** (`JOGOS.<livro>.caps[n].passos`): `{cena, n:'narração', ref}` | `{s:'jonas', t:'fala'}` (balão; vozes: narrador, jonas, hirao, capitao, rei, povo, deus) | `{mini:'tipo', i:'instrução', ref, xp, after?, then?:'cena-depois'}` | `{q:{q,ops,certa,xp}}` | `{dark:true}` (começa escuro) | `{end:{licao, reflexao?}}`.
@@ -71,7 +87,7 @@ assets/dore/          gravuras de Doré (NÃO usadas mais; navio.jpg está corro
 4. **"Fábrica" de livros**: separar motor × conteúdo; baixar Almeida 1911 completa (api.getbible.net/v2/almeida) e TAHOT/TAGNT completos.
 5. **Próximo livro: Amós** (voz direta do pastor de Tecoa; 9 caps). Depois Rute.
 6. **Plano de leitura + lembretes**, **diário** (reflexões + grifos com exportação), **sincronizar entre aparelhos** (conta), **app na App Store** no futuro.
-7. **Narração melhor e gratuita**: pré-gerar áudios com TTS open source (Kokoro ou Piper, vozes pt-BR) em vez de ElevenLabs. Evitar ferramentas de "engenharia reversa" do ElevenLabs (violam termos, quebram, risco de conta).
+7. ~~Narração melhor e gratuita~~ FEITO (30/11/2026): Chatterbox, vídeo + 43 falas do jogo com voz por personagem (ver seção Vozes). Pendente: o Matheus ouvir tudo no iPhone; opcional: voz nas instruções dos minijogos. Evitar ferramentas de "engenharia reversa" do ElevenLabs/Edge (violam termos).
 
 ## Publicação
 - Repositório GitHub do Matheus (conta dele, logada no Chrome). GitHub Pages servindo a raiz.
@@ -79,5 +95,5 @@ assets/dore/          gravuras de Doré (NÃO usadas mais; navio.jpg está corro
 - Git for Windows instalado em `C:\Program Files\Git\cmd\git.exe` (pode não estar no PATH de terminais antigos). Login do GitHub salvo no Git Credential Manager.
 - **Atualizar o site:** `git add -A` → `git commit -m "..."` → `git push` (o Pages republica em ~1 min). Se o push pedir login, rodar no terminal do app (o shell não-interativo não abre a janela de login).
 - Progresso/configurações ficam por endereço: o site https e o link local http têm progressos separados.
-- Publicar só: index.html, server.js (opcional), css/, js/ (incluindo js/lib), CLAUDE.md, README.md. NÃO publicar assets/dore.
+- Publicar só: index.html, server.js (opcional), css/, js/ (incluindo js/lib), audio/, CLAUDE.md, README.md. NÃO publicar assets/dore nem tools/.
 - Créditos obrigatórios (já no app): STEPBible.org (CC BY) pelo hebraico; Almeida 1911 domínio público.

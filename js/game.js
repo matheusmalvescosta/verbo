@@ -5,6 +5,7 @@
   const vib = ms => window.Haptic && Haptic.vib(ms);
   const NOMES = { jonas:'Jonas', hirao:'Hirão (você)', capitao:'Capitão', rei:'Rei de Nínive', deus:'O Senhor', povo:'Povo de Nínive' };
   const CHAR = { jonas:'jonas', hirao:'hirao', capitao:'capitao', rei:'rei', povo:'povo' };
+  const hash = s => { let x = 5381; for (let i = 0; i < s.length; i++) x = ((x * 33) ^ s.charCodeAt(i)) >>> 0; return x; }; // = tools/gerar-jogo.py
   const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
   const SVGW = inner => `<svg class="g2svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
 
@@ -340,15 +341,28 @@
     const hint = on => $('#g2hint').classList.toggle('on', on);
     function gain(x, el){ if (!x) return; gained += x; $('#g2xp').textContent = `+${gained} XP`; Sound.sfx('xp'); ctx.onXP(x, el || root); }
 
+    /* vozes gravadas (tools/gerar-jogo.py): arquivo = hash de "voz|texto"; sem arquivo, usa o balbucio */
+    const VZ = ctx.vozes, vset = VZ ? new Set(VZ.h) : null;
+    const vurl = (voz, txt) => { if (!vset || !txt) return null; const k = hash(voz + '|' + txt); return vset.has(k) ? VZ.pasta + k + '.mp3' : null; };
+    const stepVoice = st => st && (st.n ? vurl('narrador', st.n) : st.s ? vurl(st.s, st.t) : null);
+    let tTok = 0;
     function type(el, txt, voz, done){
-      clearInterval(typing); const cid = CHAR[voz];
+      clearInterval(typing); typing = null; const cid = CHAR[voz], tok = ++tTok;
       const shut = () => { clearTimeout(mouthT); if (cid) stage.mouth(cid, false); };
-      if (!ctx.anim) { el.textContent = txt; done && done(); return; }
-      let k = 0; el.textContent = '';
-      typing = setInterval(() => { const c = txt[k++]; el.textContent = txt.slice(0, k);
-        if (Sound.babble(voz, c) && cid) { stage.mouth(cid, true); clearTimeout(mouthT); mouthT = setTimeout(()=>stage.mouth(cid,false), 85); }
-        if (k >= txt.length) { clearInterval(typing); typing = null; shut(); done && done(); } }, 26);
-      type.finish = () => { clearInterval(typing); typing = null; el.textContent = txt; shut(); done && done(); };
+      const url = Sound.on ? vurl(voz, txt) : null;
+      const run = (per, voiced) => {
+        if (tok !== tTok) return;
+        if (!ctx.anim) { el.textContent = txt; done && done(); return; }
+        let k = 0, flap = false; el.textContent = '';
+        typing = setInterval(() => { const c = txt[k++]; el.textContent = txt.slice(0, k);
+          if (voiced) { if (cid && /[A-Za-zÀ-ú]/.test(c||'') && k % 3 === 0) { flap = !flap; stage.mouth(cid, flap); } }
+          else if (Sound.babble(voz, c) && cid) { stage.mouth(cid, true); clearTimeout(mouthT); mouthT = setTimeout(()=>stage.mouth(cid,false), 85); }
+          if (k >= txt.length) { clearInterval(typing); typing = null; shut(); done && done(); } }, per);
+        type.finish = () => { clearInterval(typing); typing = null; el.textContent = txt; shut(); done && done(); };
+      };
+      type.finish = null;
+      if (url) Sound.voice(url).then(v => run(v ? Math.max(18, v.dur * 1000 * .9 / txt.length) : 26, !!v));
+      else { Sound.voiceStop(); run(26, false); }
     }
     function narr(text, ref, opts={}){
       const top = $('#g2top'); top.classList.add('on'); top.classList.remove('dim');
@@ -384,6 +398,8 @@
       waiting = false; hint(false);
       i++; $('#g2pr').style.width = (i/(steps.length-1)*100) + '%';
       const st = steps[i]; if (!st) return;
+      [steps[i+1], steps[i+2]].forEach(s => { const u = stepVoice(s); if (u) Sound.voiceLoad(u); });
+      if (!st.n && !st.s) Sound.voiceStop();
       if (st.cena && st.cena !== curScene) { stage.show(st.cena, { cam:'idle' }); if (curScene) Sound.sfx('whoosh'); curScene = st.cena; if (st.cena === 'calmaria') Sound.sfx('splash'); }
       const pre = $('#g2pre'); if (st.dark && !pre) { const d = document.createElement('div'); d.id = 'g2pre'; d.className = 'g2pre'; root.insertBefore(d, $('#g2top')); } else if (!st.dark && pre && !st.mini) pre.remove();
       if (st.n) { clearBubbles(); narr(st.n, st.ref); }
@@ -441,7 +457,7 @@
     addEventListener('keydown', kd);
 
     next();
-    return { destroy(){ clearInterval(typing); try { miniClean && miniClean(); } catch(e){} stage.destroy(); Sound.stopAmbient(); removeEventListener('keydown', kd); }, root };
+    return { destroy(){ clearInterval(typing); tTok++; Sound.voiceStop(); try { miniClean && miniClean(); } catch(e){} stage.destroy(); Sound.stopAmbient(); removeEventListener('keydown', kd); }, root };
   }
 
   window.Game = { mount, MINI };

@@ -8,7 +8,17 @@
   function mount(host, V, hooks={}){
     const beats = V.beats;
     let rate = 1, idx = -1, playing = false, caps = false, done = false, speakingIdx = -1, raf = 0, last = 0, t = 0, bTimer = null, curScene = null, transing = false;
-    const dur = i => Math.max(1700, beats[i].f.split(/\s+/).length * 340 + 550) / rate;
+    /* Narração pré-gravada (tools/gerar-narracao.py): um mp3 só; o relógio do vídeo passa a ser o tempo do áudio.
+       Se o arquivo falhar, volta pra voz do aparelho (speechSynthesis). */
+    const N = hooks.narracao || null; let el = null, nFail = false;
+    if (N) {
+      el = new Audio(N.src); el.preload = 'auto'; el.setAttribute('playsinline', ''); el.preservesPitch = true; el.webkitPreservesPitch = true;
+      el.onerror = () => { nFail = true; };
+      el.onended = () => { if (playing && useN()) finish(); };
+    }
+    const useN = () => !!el && !nFail;
+    const nSeg = i => ((i < beats.length-1 ? N.beats[i+1].s : N.total) - N.beats[i].s) * 1000;
+    const dur = i => useN() ? nSeg(i) / rate : Math.max(1700, beats[i].f.split(/\s+/).length * 340 + 550) / rate;
     const starts = () => { let a = 0; return beats.map((_, i) => { const s = a; a += dur(i); return s; }); };
     const total = () => beats.reduce((a, _, i) => a + dur(i), 0);
     const chapters = () => { const st = starts(); return beats.map((b,i)=>b.cap?{ i, label:b.cap, t:st[i] }:null).filter(Boolean); };
@@ -155,6 +165,7 @@
       const b = beats[i];
       if (b.sfx) setTimeout(() => Sound.sfx(b.sfx), 120);
       clearTimeout(bTimer); lastB = -1; spIdx = i; spStart = performance.now() + 260;
+      if (useN()) { speakingIdx = -1; return; }
       const v = Sound.on && ptVoice();
       if (v) {
         speechSynthesis.cancel();
@@ -167,6 +178,8 @@
     }
     function syncWords(){
       if (!playing || spIdx !== idx || revealed >= words.length) return;
+      if (useN()) { const nb = N.beats[idx], ct = el.currentTime; if (ct < nb.a) return; if (ct >= nb.e) return reveal(words.length);
+        return revealTo((ct - nb.a) / (nb.e - nb.a) * beats[idx].f.length); }
       const now = performance.now(); if (now < spStart) return;
       const est = (now - spStart)/1000 * cps;
       const pos = lastB >= 0 ? Math.max(lastB, est*.9) : est;
@@ -175,7 +188,11 @@
     }
     function loop(now){
       const dt = Math.min(100, now - last); last = now;
-      if (playing && idx >= 0) {
+      if (playing && idx >= 0 && useN()) {
+        t = Math.min(total(), el.currentTime * 1000 / rate);
+        const j = idxAt(t); if (j !== idx) { enter(j, false); t = el.currentTime * 1000 / rate; }
+        stage.setProgress(Math.min(1, Math.max(0, (t - starts()[idx]) / dur(idx)))); syncWords();
+      } else if (playing && idx >= 0) {
         const end = starts()[idx] + dur(idx);
         if (speakingIdx === idx && now - spStart > dur(idx)*2.2 + 2500) { speakingIdx = -1; reveal(words.length); Sound.duck(false); } // segurança se a voz travar
         const waitVoice = speakingIdx === idx;
@@ -189,17 +206,23 @@
       raf = requestAnimationFrame(loop);
     }
 
-    function play(){ Sound.init(); if (done) { done = false; idx = -1; enter(0, true); } playing = true; vp.classList.add('playing'); $('#vpPlay').innerHTML = ICON('pause'); Sound.music(moodAt(idx)); startBeat(idx); }
-    function pause(){ playing = false; vp.classList.remove('playing'); if ('speechSynthesis' in window) speechSynthesis.cancel(); speakingIdx = -1; $('#vpPlay').innerHTML = ICON('play'); Sound.duck(false); Sound.stopMusic(); }
+    function playN(){
+      el.playbackRate = rate; el.muted = !Sound.on; el.volume = 1;
+      if (Math.abs(el.currentTime - starts()[idx] * rate / 1000) > .25) el.currentTime = starts()[idx] * rate / 1000;
+      Sound.duck(true);
+      const p = el.play(); if (p && p.catch) p.catch(() => { nFail = true; drawTicks(); t = starts()[idx]; if (playing) startBeat(idx); });
+    }
+    function play(){ Sound.init(); if (done) { done = false; idx = -1; enter(0, true); } playing = true; vp.classList.add('playing'); $('#vpPlay').innerHTML = ICON('pause'); Sound.music(moodAt(idx)); startBeat(idx); if (useN()) playN(); }
+    function pause(){ playing = false; vp.classList.remove('playing'); el && el.pause(); if ('speechSynthesis' in window) speechSynthesis.cancel(); speakingIdx = -1; $('#vpPlay').innerHTML = ICON('play'); Sound.duck(false); Sound.stopMusic(); }
     function finish(){ pause(); done = true; t = total(); $('#vpBig span').innerHTML = ICON('replay'); Sound.sfx('end'); hooks.onEnd && hooks.onEnd(); }
-    function seek(ms){ const i = idxAt(Math.max(0, Math.min(total()-1, ms))); enter(i, true); if (playing) Sound.music(moodAt(i)); }
+    function seek(ms){ const i = idxAt(Math.max(0, Math.min(total()-1, ms))); if (useN()) el.currentTime = starts()[i] * rate / 1000; enter(i, true); if (playing) Sound.music(moodAt(i)); }
 
     $('#vpBig').onclick = play;
     $('#vpPlay').onclick = () => playing ? pause() : play();
     $('#vpTl').addEventListener('input', e => seek(e.target.value/1000*total()));
-    $('#vpSnd').onclick = e => { Sound.init(); Sound.setOn(!Sound.on); e.currentTarget.innerHTML = ICON(Sound.on?'sound':'mute'); if (!Sound.on && 'speechSynthesis' in window) { speechSynthesis.cancel(); speakingIdx = -1; } else if (playing) startBeat(idx); };
+    $('#vpSnd').onclick = e => { Sound.init(); Sound.setOn(!Sound.on); e.currentTarget.innerHTML = ICON(Sound.on?'sound':'mute'); if (useN()) { el.muted = !Sound.on; return; } if (!Sound.on && 'speechSynthesis' in window) { speechSynthesis.cancel(); speakingIdx = -1; } else if (playing) startBeat(idx); };
     $('#vpCc').onclick = e => { caps = !caps; e.currentTarget.classList.toggle('on', caps); $('#vpCap').innerHTML = caps ? `<span>${esc(beats[idx].f)}</span>` : ''; };
-    $('#vpRate').onclick = e => { rate = rate===1?1.25:rate===1.25?1.5:rate===1.5?.85:1; e.currentTarget.textContent = `${String(rate).replace('.',',')}×`; drawTicks(); t = starts()[idx]; if (playing) startBeat(idx); };
+    $('#vpRate').onclick = e => { rate = rate===1?1.25:rate===1.25?1.5:rate===1.5?.85:1; e.currentTarget.textContent = `${String(rate).replace('.',',')}×`; drawTicks(); if (useN()) { el.playbackRate = rate; t = el.currentTime * 1000 / rate; return; } t = starts()[idx]; if (playing) startBeat(idx); };
     $('#vpFs').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else vp.requestFullscreen && vp.requestFullscreen(); };
     vp.addEventListener('click', e => { if (e.target.closest('.vp-bar, .vp-big')) return; playing ? pause() : play(); });
     function onKey(e){ if (e.code === 'Space' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName) && document.body.contains(vp)) { e.preventDefault(); playing ? pause() : play(); } }
@@ -208,7 +231,13 @@
 
     drawTicks(); enter(0, true); last = performance.now(); raf = requestAnimationFrame(loop);
     return { seek, play, pause, chapters, fmt,
-      destroy(){ cancelAnimationFrame(raf); pause(); ro.disconnect(); removeEventListener('keydown', onKey); document.removeEventListener('visibilitychange', onVis); clearTimeout(bTimer); stage.destroy(); } };
+      destroy(){ cancelAnimationFrame(raf); pause(); if (el) { el.onended = el.onerror = null; el.removeAttribute('src'); el.load(); } ro.disconnect(); removeEventListener('keydown', onKey); document.removeEventListener('visibilitychange', onVis); clearTimeout(bTimer); stage.destroy(); } };
   }
-  window.VideoPlayer = { mount };
+  // mesmo hash do tools/gerar-narracao.py: se alguma frase mudou depois de gerar o áudio, não usa o arquivo
+  const hash = s => { let x = 5381; for (let i = 0; i < s.length; i++) x = ((x * 33) ^ s.charCodeAt(i)) >>> 0; return x; };
+  function narracao(V, N){
+    if (!N || !N.beats || N.beats.length !== V.beats.length) return null;
+    return V.beats.every((b, i) => N.beats[i].h === hash(b.f)) ? N : null;
+  }
+  window.VideoPlayer = { mount, narracao };
 })();

@@ -209,8 +209,28 @@
   function duck(on){ duckOn = on; if (!ctx || !musBus || !mus) return; musBus.gain.setTargetAtTime(on ? .12 : .32, now(), .25); }
   function stopMusic(){ if (!mus) return; const m = mus; mus = null; musBus.gain.setTargetAtTime(0.0001, now(), .4); setTimeout(()=>clearInterval(m.timer), 1500); }
 
-  function setOn(on){ st.on = on; save(); if (ctx) master.gain.setTargetAtTime(on ? st.vol : 0, now(), .1); }
+  /* ----- vozes gravadas (falas do jogo): Web Audio, então toca mesmo fora do toque no iPhone ----- */
+  const vcache = new Map(); let vsrc = null, vtok = 0;
+  function voiceLoad(url){
+    if (!vcache.has(url)) vcache.set(url, fetch(url).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); })
+      .then(b => { init(); return new Promise((res, rej) => ctx.decodeAudioData(b, res, rej)); }).catch(() => { vcache.delete(url); return null; }));
+    return vcache.get(url);
+  }
+  function voiceStop(){ vtok++; if (vsrc) { try { vsrc.stop(); } catch(e){} vsrc = null; } if (ctx && ambBus) ambBus.gain.setTargetAtTime(.55, now(), .3); }
+  // toca a fala; resolve com { dur } (segundos) ou null se não deu (sem som, arquivo faltando)
+  async function voice(url){
+    voiceStop(); const tok = vtok;
+    if (!st.on || !init()) return null;
+    const buf = await voiceLoad(url);
+    if (!buf || tok !== vtok || !st.on) return null;
+    const s = ctx.createBufferSource(); s.buffer = buf; s.connect(voxBus); s.start(); vsrc = s;
+    ambBus.gain.setTargetAtTime(.25, now(), .15);
+    s.onended = () => { if (vsrc === s) { vsrc = null; ambBus.gain.setTargetAtTime(.55, now(), .3); } };
+    return { dur: buf.duration };
+  }
+
+  function setOn(on){ if (!on) voiceStop(); st.on = on; save(); if (ctx) master.gain.setTargetAtTime(on ? st.vol : 0, now(), .1); }
   function setVol(v){ st.vol = v; save(); if (ctx && st.on) master.gain.setTargetAtTime(v, now(), .05); }
 
-  window.Sound = { init, ambient, stopAmbient, sfx, babble, setOn, setVol, music, stopMusic, duck, get on(){ return st.on; }, get vol(){ return st.vol; }, voices: Object.keys(VOICES) };
+  window.Sound = { init, ambient, stopAmbient, sfx, babble, voice, voiceLoad, voiceStop, setOn, setVol, music, stopMusic, duck, get on(){ return st.on; }, get vol(){ return st.vol; }, voices: Object.keys(VOICES) };
 })();
